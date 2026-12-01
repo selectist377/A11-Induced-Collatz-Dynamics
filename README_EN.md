@@ -10,7 +10,9 @@ Author: **Steven Selectist Albert** · Version date: 1 December 2026 · Primary 
 > self-contained proof of A31. It contains exact arithmetic for the A11 return dynamics, an A31
 > numerical contradiction that takes two upstream structural estimates as inputs, a *conditional*
 > cycle-size bound, and a **Lean 4 formalization of those arithmetic layers that compiles end to end**.
-> See the [proof-status ledger](docs/PROOF_STATUS_MATRIX_BILINGUAL.md) for the proved / conditional / open split.
+> See the [proof-status ledger](docs/PROOF_STATUS_MATRIX_BILINGUAL.md) for the proved / conditional / open split,
+> and [`docs/NOTES_EN.md`](docs/NOTES_EN.md) for the full technical notes (including what A31 depends on
+> and where the formalization stops).
 
 ## Layout
 
@@ -22,6 +24,7 @@ Author: **Steven Selectist Albert** · Version date: 1 December 2026 · Primary 
 | [`lean4/A11.lean`](lean4/A11.lean) | All formalized theorems (single module, namespace `A11Formalization`) |
 | [`lean4/README_LEAN.md`](lean4/README_LEAN.md) | Formalization scope, proved/not-proved list, build instructions |
 | [`verification/`](verification/) | Exact integer/rational checks and archived run outputs |
+| [`docs/NOTES_EN.md`](docs/NOTES_EN.md) | **Technical notes**: scope, notation, proof status, Lean map, known weaknesses |
 | [`docs/`](docs/) | Proof-status ledger, A31 record, research directions, arXiv metadata |
 | [`.github/workflows/lean.yml`](.github/workflows/lean.yml) | CI: Lean build + exact Python checks |
 

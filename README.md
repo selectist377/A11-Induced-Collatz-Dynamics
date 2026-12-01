@@ -27,6 +27,7 @@
 | [`verification/`](verification/) | 精确整数/有理数复核脚本及运行结果 |
 | [`docs/PROOF_STATUS_MATRIX_BILINGUAL.md`](docs/PROOF_STATUS_MATRIX_BILINGUAL.md) | 证明状态总表（中英双语） |
 | [`docs/BUILD_VERIFICATION.md`](docs/BUILD_VERIFICATION.md) | Lean 编译通过的 CI 证据与失败→修复记录 |
+| [`docs/NOTES_EN.md`](docs/NOTES_EN.md) | 英文技术说明：记号、精确恒等式、A31 依赖边界、Lean 定理表、复现步骤与已知弱点 |
 | [`docs/A31_and_cycle_size_bilingual.md`](docs/A31_and_cycle_size_bilingual.md) | A31 证明链与周期规模条件定理的完整书面记录 |
 | [`docs/Research_Directions_EN.md`](docs/Research_Directions_EN.md)、[`docs/研究方向说明_中文.md`](docs/研究方向说明_中文.md) | 研究方向说明 |
 | [`docs/Research_Status_EN.md`](docs/Research_Status_EN.md)、[`docs/阶段性成果摘要_中文.md`](docs/阶段性成果摘要_中文.md) | 阶段性成果摘要 |
