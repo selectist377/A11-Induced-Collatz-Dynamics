@@ -1,0 +1,1348 @@
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,array,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={考拉兹映射的 A11 诱导动力学：精确返回算术、A31 高三进赋值层排除与条件性周期规模约束},pdfauthor={Steven Selectist Albert},pdfsubject={考拉兹猜想的 A11 诱导返回研究与逐项核验}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{conjecture}[theorem]{猜想}
+\newtheorem{hypothesis}[theorem]{假设}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{说明}
+\newcommand{\Syr}{\mathsf S}
+\newcommand{\A}{\mathcal A_{11}}
+\newcommand{\Aone}{\mathcal A_{01}}
+\newcommand{\vtwo}{v_2}
+\newcommand{\N}{\mathbb N}
+\title{考拉兹映射的 A11 诱导动力学：\\精确返回算术、A31 高三进赋值层排除与条件性周期规模约束}
+\author{Steven Selectist Albert}
+\date{2026 年 12 月 1 日}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本文研究奇数加速 Syracuse 映射在余数类 $3\pmod 4$（记作 A11）上的局部动力学，并把确定性结论与概率模型严格分开。若 $u+1=2^r q$（$q$ 为正奇数），则从 $u$ 出发的初始 A11 连续段恰有 $r-1$ 项，段末端点为 $4\cdot3^{r-2}q-1$。据此可得有限区间中的精确计数，以及端点超过 $X^\beta$ 的带对数周期因子的幂次尾渐近。进一步，将整个初始 A11 段与随后 A01 段压缩成一次返回分支，证明精确仿射恒等式
+\[
+F(u)+1=\alpha_\sigma(u+1)+B_\sigma,
+\qquad \alpha_\sigma=\frac{3^{L+m}}{2^{L+K_\Sigma}},
+\qquad 0<B_\sigma<2.
+\]
+本文给出一个具体分支，证明更强的统一界 $B_\sigma<\log_2 3$ 不成立。一个非自映射的单步替代映射给出形式上的对数漂移 $\log_2(27/32)<0$；真正的 $2$-进 Haar 分支模型则给出自然对数平均乘子 $\mathbb E\ln\alpha_\sigma=\ln(81/256)<0$。这两个负均值都不能直接推出每条整数轨道下降。本文还研究相应的 $3$-进随机仿射系统，并证明单次返回偏移分布具有至少 $1/4$ 的原子质量，从而排除一种过于简单的统一高频傅里叶衰减路线。最后，文章把仍缺失的确定性输运估计写成明确的研究目标。此外，本文给出 A31 高三进端点赋值层排除定理：对完整 A11 返回周期端点参数 $q_i$ 定义 $a_*:=\min_i v_3(q_i)$，则不存在满足 $a_*\ge31$ 的非平凡正整数周期。该结论来自此前 Eliahou 候选点筛选中的两个已建立结构估计，并由严格的 96 位有理数对数夹逼完成最终矛盾。它不限制每个 A01 单步的二进赋值 $v_2(3n+1)$。剩余层 $a_*\le30$ 的周期以及无界非周期返回轨道仍未排除。另在独立的局部 A01 二进赋值上界下，本文推出局部极小值数量至少为 $2,773,529,095$；该数量下界不是高三进赋值 A31 的推论。本文不声称证明考拉兹猜想。
+\end{abstract}
+\noindent\textbf{关键词：} 考拉兹猜想；Syracuse 映射；A11 诱导返回；二进末尾连续 1；对数周期尾分布；仿射分支；Haar 模型；首次过界输运。
+
+\section{引言：局部结构、概率模型与全局猜想}
+考拉兹映射定义为
+\[
+C(n)=\begin{cases}3n+1,&n\text{ 为奇数},\\ n/2,&n\text{ 为偶数}.
+\end{cases}
+\]
+猜想断言，每个正整数的轨道最终进入循环 $1\to4\to2\to1$。这一猜想仍未解决；已有研究分别处理停止时间、随机模型、密度估计、周期限制与计算验证等问题\cite{Lagarias1985,Lagarias2010,Terras1976,Everett1977,Crandall1978,LagariasWeiss1992,Korec1994,Eliahou1993,KrasikovLagarias2003,Simons2005,SimonsWeger2005,Tao2022}。
+
+本文只研究一个较窄的问题：当轨道经过奇数余数类 $3\pmod4$ 时，其初始连续段、段末端点与下一次返回该余数类之间，能否建立可精确核验的表达式。相关预印本已经研究过基于二进制末尾连续 1 的分块及其概率模型\cite{Campbell2025}；另一份 2026 年预印本使用 $n=\lambda 2^a3^b-1$ 的坐标分块研究轨道结构\cite{Williams2026}。因此，本文不把“末尾连续 1 分块”本身宣称为已确认的新发现；这里的具体目标是整理端点有限区间计数、特定返回映射的仿射偏移，以及这些对象与逐轨道下降之间尚未解决的差距。
+
+陶哲轩证明了几乎所有轨道（按对数密度意义）都会达到任意给定的、趋于无穷的上界，其论证涉及首次过界随机变量的稳定化，以及有限 $3$-进循环群上的高频特征函数估计\cite{Tao2022}。这种方法提供了研究启发，但不能仅凭一个负平均漂移就移植到本文的 A11 返回映射上。下文会明确区分三种强度不同的陈述：逐点成立的恒等式、指定随机模型下的平均规律，以及仍待证明的整数轨道逐点下降。
+
+\section{A11、A01 与基本下降引理}
+对正奇数 $n$，定义
+\[
+a(n):=\vtwo(3n+1),\qquad \Syr(n):=\frac{3n+1}{2^{a(n)}}.
+\]
+映射 $\Syr$ 删除普通考拉兹轨道中的偶数，只保留奇数项。若 $n\equiv3\pmod4$，则 $a(n)=1$；若 $n\equiv1\pmod4$，则 $a(n)\ge2$。
+
+\begin{definition}[A11 与 A01]
+令
+\[
+\A:=\{u\ge3:u\equiv3\pmod4\},\qquad
+\Aone:=\{x\ge1:x\equiv1\pmod4\}.
+\]
+称 $\A$ 中元素为 A11 状态，称 $\Aone$ 中元素为 A01 状态，名称对应二进制末两位。A11 表示末两位为 $11$，并不表示二进制展开恰好以两个 $1$ 结尾；例如 $7=(111)_2$ 也是 A11 状态。
+\end{definition}
+
+\begin{lemma}[A01 严格下降]\label{lem:A01}
+若 $x\in\Aone$ 且 $x>1$，则 $\Syr(x)<x$。
+\end{lemma}
+\begin{proof}
+由于 $a(x)\ge2$，
+\[
+\Syr(x)\le\frac{3x+1}{4}<x,
+\]
+最后一个不等式对 $x>1$ 成立。
+\end{proof}
+
+\begin{theorem}[考拉兹猜想等价于 A11 起点收敛]\label{thm:equiv}
+以下两个命题等价：
+\begin{enumerate}[label=(\roman*)]
+\item 每个正整数的考拉兹轨道最终进入 $1\to4\to2\to1$；
+\item 每个 $u\in\A$ 都存在整数 $t\ge0$，使得 $\Syr^t(u)=1$。
+\end{enumerate}
+也就是说，在奇数加速映射下，只需证明所有 $3\pmod4$ 的奇数起点收敛；无需另行证明 $1\pmod4$ 起点的收敛。
+\end{theorem}
+\begin{proof}
+(i) 推出 (ii) 立即成立，因为 $\Syr$ 只是删去了偶数步骤。
+
+反过来，假设 (ii) 成立。任取正整数 $n$，先反复除以 $2$ 得到奇数 $x$。若 $x=1$ 或 $x\in\A$，结论直接成立。否则 $x\in\Aone$ 且 $x>1$。由引理 \ref{lem:A01}，轨道每次处于 A01 且状态大于 $1$ 时都严格下降；因此不可能永远停留在 A01。它必在有限步后到达 $1$，或进入 A11。后一种情形由 (ii) 收敛到 $1$。故所有正整数都到达通常的考拉兹循环。
+\end{proof}
+
+\begin{remark}
+这个等价关系是对起点集合的精确缩减，不是收敛证明。A11 连续段内部的加速迭代通常会增长。例如 $\Syr(27)=41$。仍未解决的问题是：是否每个 A11 起点都最终到达 $1$。下文的端点公式、分支恒等式与随机模型都不能替代这一逐点命题。
+\end{remark}
+
+\section{末尾连续 1 的精确分类与 A11 连续段}
+对正奇数 $u$，记 $\operatorname{tr}(u)$ 为其二进制展开末尾连续 $1$ 的个数。因为 $u+1$ 的末尾恰有这么多个零，
+\[
+\operatorname{tr}(u)=\vtwo(u+1).
+\]
+对 $r\ge2$，定义末尾恰有 $r$ 个连续 $1$ 的集合
+\[
+\mathcal B_r:=\{u\ge3:\operatorname{tr}(u)=r\}
+=\{u:u+1=2^r q,\ q\text{ 为正奇数}\}.
+\]
+并记 $\mathcal B_{\ge r}:=\{u\in\A:\operatorname{tr}(u)\ge r\}$。于是 $\A=\bigcup_{r\ge2}\mathcal B_r$；A11 是所有这些精确末尾类的并，而不是单一的精确末尾类。
+
+\begin{lemma}[连续段长度]\label{lem:length}
+对每个 $u\in\A$，从 $u$ 开始连续出现的 A11 状态数 $L(u)$ 满足
+\[
+\boxed{L(u)=\vtwo(u+1)-1=\operatorname{tr}(u)-1.}
+\]
+\end{lemma}
+\begin{proof}
+对任意 $x\in\A$，有 $a(x)=1$，因此
+\[
+\Syr(x)+1=\frac32(x+1).
+\]
+令 $r=\vtwo(u+1)$。只要轨道仍在 A11，迭代公式给出
+\[
+\Syr^j(u)+1=\left(\frac32\right)^j(u+1)=3^j2^{r-j}q,
+\quad 0\le j\le r-1,
+\]
+其中 $q$ 为奇数。对 $0\le j<r-1$，右侧被 $4$ 整除，故 $\Syr^j(u)\equiv3\pmod4$；而 $j=r-1$ 时右侧恰有一个因子 $2$，所得状态为 $1\pmod4$。因此恰有 $r-1$ 个连续 A11 状态。
+\end{proof}
+
+\begin{corollary}[A11、A111 及更长末尾]\label{cor:strings}
+末尾恰为 A11、A111、A1111、A11111 的起点，其初始 A11 连续段长度依次为 $1,2,3,4$。一般地，末尾恰有 $r$ 个 $1$ 时，连续段长度为 $r-1$；末尾至少有 $r$ 个 $1$ 时，长度至少为 $r-1$。
+\end{corollary}
+
+\begin{lemma}[连续段末端点的精确参数化]\label{lem:endpoint}
+令 $u\in\A$，并令 $j=L(u)-1\ge0$。存在唯一正奇数 $q$ 使得
+\[
+\boxed{u=2^{j+2}q-1.}
+\]
+若 $E(u)$ 表示初始 A11 连续段最后一个状态，则
+\[
+\boxed{E(u)=4\cdot3^j q-1},\qquad
+E(u)+1=\left(\frac32\right)^j(u+1).
+\]
+等价地，若二进制末尾恰有 $r=j+2$ 个 $1$，则 $u=2^r q-1$ 且 $E(u)=4\cdot3^{r-2}q-1$。
+\end{lemma}
+\begin{proof}
+由引理 \ref{lem:length}，$\vtwo(u+1)=j+2$，故 $u+1=2^{j+2}q$，其中 $q$ 为奇数。对初始连续段中的前 $j$ 次 A11 迭代应用 $\Syr(x)+1=\frac32(x+1)$，即得端点公式。
+\end{proof}
+
+\begin{remark}[端点不等于整条轨道的最大值]
+$E(u)$ 是初始 A11 连续段的最后一个状态，并不一定是整条轨道的最大值。例如 $27\mapsto41$（在 $\Syr$ 下），初始连续段只有 $27$，故 $E(27)=27<41$。以下尾分布研究的是 $E(U_X)$，不是整个考拉兹轨道的最大值。
+\end{remark}
+
+\begin{theorem}[最长连续段与最大端点的阶]\label{thm:maxendpoint}
+对 $X\ge3$，定义
+\[
+E_{\max}(X):=\max\{E(u):u\in\A,\ u\le X\}.
+\]
+则
+\[
+L_{\max}(X)=\lfloor\log_2(X+1)\rfloor-1,
+\qquad E_{\max}(X)=\Theta(X^{\log_2 3}).
+\]
+\end{theorem}
+\begin{proof}
+条件 $L(u)\ge k$ 等价于 $2^{k+1}\mid u+1$。不超过 $X$ 的最小 A11 数为 $2^{k+1}-1$，由此得最长长度的公式。另一方面，由引理 \ref{lem:endpoint}，
+\[
+E(u)+1\le(X+1)\left(\frac32\right)^{L_{\max}(X)-1}
+\ll X^{1+\log_2(3/2)}=X^{\log_2 3}.
+\]
+取 $r=\lfloor\log_2(X+1)\rfloor$ 且 $u=2^r-1\le X$，则 $E(u)+1=4\cdot3^{r-2}$，它与 $X^{\log_2 3}$ 同阶，给出匹配下界。
+\end{proof}
+
+\section{有限区间中的精确计数}
+令 $U_X$ 在有限集合 $\A\cap[1,X]$ 上均匀分布，并记
+\[
+D_X:=\#(\A\cap[1,X])=\left\lfloor\frac{X+1}{4}\right\rfloor.
+\]
+\begin{proposition}[长连续段的精确概率]\label{prop:length-tail}
+对每个整数 $m\ge1$，
+\[
+\boxed{\mathbb P(L(U_X)\ge m)
+=\frac{\lfloor(X+1)/2^{m+1}\rfloor}{\lfloor(X+1)/4\rfloor}.}
+\]
+固定 $m$ 并令 $X\to\infty$，则
+\[
+\mathbb P(L(U_X)\ge m)\to2^{1-m},\qquad
+\mathbb P(L(U_X)=m)\to2^{-m}.
+\]
+\end{proposition}
+\begin{proof}
+由引理 \ref{lem:length}，$L(u)\ge m$ 等价于 $2^{m+1}\mid u+1$。这类整数恰为 $u=2^{m+1}q-1$，其中 $q$ 为正整数；不超过 $X$ 的数量为 $\lfloor(X+1)/2^{m+1}\rfloor$。除以 $D_X$ 得第一式。极限由 $D_X\sim X/4$ 得到，再相减得到精确长度的极限概率。
+\end{proof}
+
+对精确末尾类，
+\[
+\#(\mathcal B_r\cap[1,X])
+=\left\lfloor\frac{\lfloor(X+1)/2^r\rfloor+1}{2}\right\rfloor.
+\]
+另定义嵌套类
+\[
+\mathcal A_{1^r}:=\{u\in\A:\vtwo(u+1)\ge r\},\qquad
+\mathcal E_r:=\{u\in\A:\vtwo(u+1)=r\},\quad r\ge2.
+\]
+其有限区间概率为
+\begin{align*}
+\mathbb P(U_X\in\mathcal A_{1^r})&=\frac{\lfloor(X+1)/2^r\rfloor}{D_X},\\
+\mathbb P(U_X\in\mathcal E_r)&=\frac{\left\lfloor(\lfloor(X+1)/2^r\rfloor+1)/2\right\rfloor}{D_X}.
+\end{align*}
+对固定 $r$，当 $X\to\infty$ 时，两者分别趋于 $2^{2-r}$ 与 $2^{1-r}$。注意：嵌套事件 $\mathcal A_{1^r}$ 包含所有更长末尾，不能与精确类 $\mathcal E_r$ 混同。
+
+同理，连续段长度的精确质量函数为
+\[
+\boxed{\mathbb P(L(U_X)=\ell)
+=\frac{\left\lfloor(\lfloor(X+1)/2^{\ell+1}\rfloor+1)/2\right\rfloor}{D_X},\quad \ell\ge1,}
+\]
+其固定 $\ell$ 极限为 $2^{-\ell}$。以上来自同余类计数，而不是关于确定性轨道连续状态独立的假设。
+
+\section{端点的精确尾概率函数}
+对实数阈值 $H\ge1$，定义
+\[
+N_X(H):=\#\{u\in\A:u\le X,\ E(u)\ge H\},\qquad
+T_X(H):=\mathbb P(E(U_X)\ge H)=\frac{N_X(H)}{D_X}.
+\]
+根据引理 \ref{lem:endpoint}，令
+\[
+Q_j(X):=\left\lfloor\frac{X+1}{2^{j+2}}\right\rfloor,
+\]
+并令 $R_j(H)$ 为不小于 $(H+1)/(4\cdot3^j)$ 的最小正奇数。层 $j=L(u)-1$ 中的可行参数正是满足 $R_j(H)\le q\le Q_j(X)$ 且为奇数的 $q$。因此
+\[
+\boxed{N_X(H)=\sum_{j=0}^{\lfloor\log_2(X+1)\rfloor-2}
+\max\left\{0,\left\lfloor\frac{Q_j(X)-R_j(H)}{2}\right\rfloor+1\right\},}
+\]
+\[
+\boxed{T_X(H)=\frac{N_X(H)}{\lfloor(X+1)/4\rfloor}.}
+\]
+相应地，$\mathbb P(E(U_X)<H)=1-T_X(H)$。不同的参数对 $(j,q)$ 可能产生相同端点；例如 $(j,q)=(0,3)$ 与 $(1,1)$ 都给出 $E=11$，所以计算时必须保留重数。精确点概率可写为
+\[
+\mathbb P(E(U_X)=e)=\frac{M_X(e)}{D_X},
+\]
+其中
+\[
+M_X(e):=\#\left\{j\ge0:\ q_j:=\frac{e+1}{4\cdot3^j}\text{ 是正奇整数，且 }2^{j+2}q_j\le X+1\right\}.
+\]
+若集合为空，则该概率为 $0$；对整数端点求和可恢复上述尾概率。
+
+\section{端点尾分布的幂次律与对数周期项}
+固定 $1<\beta<\log_2 3$，令
+\[
+\gamma:=\frac{\beta-1}{\log_2(3/2)}\in(0,1),\qquad
+T_X(\beta):=\mathbb P(E(U_X)\ge X^\beta).
+\]
+\begin{theorem}[端点尾分布的对数周期渐近]\label{thm:tail}
+当 $X\to\infty$ 时，
+\[
+\boxed{T_X(\beta)=X^{-\gamma}\left(\Phi(\{\gamma\log_2X\})+o(1)\right),}
+\]
+其中 $\{t\}$ 表示小数部分，而在 $0\le r<1$ 上
+\[
+\boxed{\Phi(r)=2^{r-1}-\frac{3^r}{4}.}
+\]
+特别地，$T_X(\beta)=\Theta(X^{-\gamma})$，且 $X^\gamma T_X(\beta)$ 不存在单一极限。
+\end{theorem}
+\begin{proof}
+依据端点参数化，相关参数对满足
+\[
+q\le\frac{X+1}{2^{j+2}},\qquad q\ge\frac{X^\beta+1}{4\cdot3^j},\qquad q\text{ 为正奇数}.
+\]
+令
+\[
+s=\log_{3/2}(X^{\beta-1})=\gamma\log_2X,\quad
+j_0=\lfloor s\rfloor+1,\quad r=\{s\}.
+\]
+在下界至少为 $1$ 的有效层中，以区间长度的一半近似奇数个数，每层产生 $O(1)$ 误差；这样的层数为 $O(\log X)$。当下界已小于 $1$ 时，后续层贡献到分子至多为 $O(X^{1-\beta/\log_2 3})$。关键指数关系应明确写出，而不能只说“由于 $\beta<\log_2 3$”：
+\[
+\frac{\beta}{\log_2 3}-\gamma
+=\frac{\log_2 3-\beta}{\log_2 3\,\log_2(3/2)}>0.
+\]
+因此
+\[
+\frac{X^{1-\beta/\log_2 3}}{X^{1-\gamma}}
+=X^{\gamma-\beta/\log_2 3}\longrightarrow0,
+\]
+故这一贡献为 $o(X^{1-\gamma})$；累计取整误差 $O(\log X)$ 也为 $o(X^{1-\gamma})$。这里比较的是 $\beta/\log_2 3$ 与 $\gamma$，不是 $1-\beta/\log_2 3$ 与 $\gamma$。
+
+因此分子主项为
+\begin{align*}
+\sum_{j\ge j_0}\left(\frac{X}{2^{j+3}}-\frac{X^\beta}{8\cdot3^j}\right)
+&=X2^{-j_0-2}-\frac{3X^\beta}{16\cdot3^{j_0}}.
+\end{align*}
+除以 $D_X=X/4+O(1)$，并利用 $j_0=s+1-r$、$2^{-s}=X^{-\gamma}$ 及 $X^{\beta-1}=(3/2)^s$，得到
+\[
+T_X(\beta)=X^{-\gamma}\left(2^{r-1}-\frac{3^r}{4}\right)+o(X^{-\gamma}).
+\]
+函数 $\Phi$ 在周期端点连续，因为 $\Phi(0)=\lim_{r\to1^-}\Phi(r)=1/4$。其正性可直接由
+\[
+\frac{(3^r/4)}{2^{r-1}}=\frac12\left(\frac32\right)^r\le\frac34<1
+\]
+得到；它也不是常数，例如 $\Phi(1/2)=2^{-1/2}-\sqrt3/4\ne1/4$。取整数序列使 $\{\gamma\log_2X\}$ 分别趋向 $0$ 与 $1/2$，即可得到归一化量没有单一极限。注意 $\Phi$ 并非在整个周期单调递减；证明本定理只需要端点连续、严格正与非恒定。
+\end{proof}
+
+该对数周期振荡来自离散的连续段长度 $j$：当 $X^{\beta-1}$ 穿过 $3/2$ 的整数次幂时，主导层发生跳变。这一端点尾分布不描述整条轨道最大值，也不推出考拉兹轨道收敛或发散。
+
+\section{A11 返回映射与仿射恒等式}
+普通 A11 首次返回映射会把初始 A11 连续段内部的中间状态也视为返回。本文定义的是压缩整个初始 A11 连续段及随后的 A01 段的返回映射。对 $u\in\A$，令
+\[
+\tau_*(u):=\inf\{j\ge L(u):\Syr^j(u)\in\A\},\qquad
+F(u):=\Syr^{\tau_*(u)}(u),
+\]
+若集合非空则定义 $F(u)$，否则令 $F(u)$ 未定义。因为 $\Syr^{L(u)}(u)$ 是初始连续段后的第一个 A01 状态，由引理 \ref{lem:A01}，此后轨道不会永远停留在大于 $1$ 的 A01 状态：它要么到达 $1$，要么在有限步后返回 A11。因此 $F(u)$ 未定义恰对应下一次 A11 返回前到达 $1$ 的情形。
+
+对一次有返回的分支，令 $L$ 为初始 A11 连续段的长度，令 $m$ 为下一个 A11 状态出现前的 A01 状态数，记这些 A01 状态的赋值为 $K_i\ge2$，且 $K_\Sigma=\sum_{i=1}^mK_i$。令 $b(k)=1-2^{1-k}$。
+
+\begin{lemma}[返回分支的精确仿射式]\label{lem:affine}
+对任一确实返回 A11 的分支 $\sigma=(L;K_1,\ldots,K_m)$，
+\begin{align*}
+F(u)+1&=\alpha_\sigma(u+1)+B_\sigma,\\
+\alpha_\sigma&=\frac{3^{L+m}}{2^{L+K_\Sigma}},\\
+B_\sigma&=\sum_{i=1}^m b(K_i)\prod_{j=i+1}^m\frac{3}{2^{K_j}},
+\qquad 0<B_\sigma<2.
+\end{align*}
+\end{lemma}
+\begin{proof}
+若 $a(x)=k$，则
+\[
+\Syr(x)+1=\frac{3}{2^k}(x+1)+b(k).
+\]
+初始 A11 连续段给出 $\Syr^L(u)+1=(3/2)^L(u+1)$。随后沿 $m$ 个 A01 状态逐次复合上述仿射式，得到所列乘子与偏移。
+
+对偏移的统一界，可按复合顺序递推。令 $R_0=0$，每加入一个赋值 $k\ge2$ 时令
+\[
+R_{r+1}=b(k)+\frac{3}{2^k}R_r.
+\]
+若 $R_r<2$，则
+\[
+R_{r+1}<1-2^{1-k}+\frac{6}{2^k}=1+2^{2-k}\le2.
+\]
+从 $R_0=0$ 归纳可得每个非空分支都满足 $0<B_\sigma<2$。
+\end{proof}
+
+\begin{remark}[不能将偏移统一压到 $\log_2 3$ 以下]\label{rem:Bcounterexample}
+更强的统一界 $B_\sigma<\log_2 3$ 是错误的。取 $u=27307$，其返回轨道为
+\[
+27307\to40961\to30721\to23041\to17281\to12961\to9721\to7291.
+\]
+此分支的初始 A11 连续段长度为 $L=1$，中间有 $m=6$ 个 A01 状态，且 $K_1=\cdots=K_6=2$。所以
+\begin{align*}
+B_\sigma&=\frac12\sum_{r=0}^{5}\left(\frac34\right)^r
+=2\left(1-\left(\frac34\right)^6\right)\\
+&=\frac{3367}{2048}\approx1.64404297>\log_2 3\approx1.58496250.
+\end{align*}
+因此正确的统一界是 $0<B_\sigma<2$，而不是 $B_\sigma<\log_2 3$。若原先符号 $B$ 实际指端点增长指数，则那是不同命题，对应定理 \ref{thm:maxendpoint} 中的 $\log_2 3$。
+\end{remark}
+
+\begin{proposition}[单次返回的大小比较]\label{prop:compare}
+对任一已定义返回分支，$F(u)>u$ 当且仅当 $\alpha_\sigma>1$。若 $\alpha_\sigma<1$，则 $F(u)\le u$；并且 $\alpha_\sigma\ne1$。
+\end{proposition}
+\begin{proof}
+若 $\alpha_\sigma>1$，仿射式及 $B_\sigma>0$ 直接给出 $F(u)>u$。若 $\alpha_\sigma<1$，则
+\[
+u-F(u)=(1-\alpha_\sigma)(u+1)-B_\sigma>-2.
+\]
+因为 $u,F(u)$ 都是 $3\pmod4$，其差是 $4$ 的倍数；又该差大于 $-2$，故 $u-F(u)\ge0$。最后，$3^{L+m}$ 为奇数而 $2^{L+K_\Sigma}$ 为偶数，故 $\alpha_\sigma\ne1$。
+\end{proof}
+
+\begin{corollary}[增长返回分支的必要条件]\label{cor:growth}
+若 $F(u)>u$，则
+\[
+\frac{m}{L}<\frac{\log(3/2)}{\log(4/3)}\approx1.40942,
+\]
+其中此处 $\log$ 为自然对数。
+\end{corollary}
+\begin{proof}
+增长要求 $3^{L+m}>2^{L+K_\Sigma}$。由于 $K_\Sigma\ge2m$，必有 $3^{L+m}>2^{L+2m}$。取自然对数并整理即得结论。
+\end{proof}
+
+单次返回不一定下降。例如 $F(27)=31>27$，因为 $27\mapsto41\mapsto31$。乘子判据精确分类每一条返回分支，但不能保证所有分支收缩。
+
+\section{单步替代映射与形式对数漂移}
+早期的一项计算来自较短的替代映射。写
+\[
+u=2^{j+2}q-1,\quad j\ge0,\quad q\text{ 为正奇数},\quad A=3^jq.
+\]
+初始 A11 段末端点为 $E(u)=4A-1$，紧接着的第一个 A01 状态为 $x=6A-1$。再应用一次 Syracuse 映射，定义
+\[
+G(u):=\Syr(x)=\frac{9A-1}{2^V},\qquad V:=\vtwo(9A-1)\ge1.
+\]
+该等式精确成立；但 $G(u)$ 不一定属于 A11，故 $G$ 不是 A11 上的返回自映射，不能把它直接迭代为真实返回轨道。
+
+在 $U_X$ 的均匀取样下，参数 $j$ 的固定层极限分布为
+\[
+\mathbb P(J=j)=2^{-(j+1)},\qquad j\ge0,\qquad \mathbb E J=1.
+\]
+对固定 $j$，奇数乘法 $9\cdot3^j$ 在模 $2^k$ 的奇数剩余类上置换，因此对固定层的极限取样，
+\[
+\mathbb P(V=v)=2^{-v},\qquad v\ge1,\qquad \mathbb E V=2.
+\]
+当 $j,V$ 固定且 $q$ 趋于无穷时，
+\[
+\log_2\frac{G(u)}{u}
+=\log_2\frac94+j\log_2\frac32-V+o(1).
+\]
+把上述固定层极限形式地代入期望，得到
+\[
+\boxed{\log_2\frac94+\log_2\frac32-2
+=\log_2\frac{27}{32}<0.}
+\]
+这里应将其视为形式极限模型计算，而不是未经证明的有限区间平均定理：要交换极限与期望，还需控制尾部并证明一致可积性。更重要的是，$G$ 的像未必在 A11 中；例如 $G(7)=13\in\Aone$。因此即便严格证明了 $G$ 的平均负漂移，也不能据此推出真实返回映射 $F$ 的逐轨道下降。
+
+\section{\texorpdfstring{$2$-进 Haar 分支模型与 $\ln(81/256)$}{2-进 Haar 分支模型与 ln(81/256)}}
+在奇数 $2$-进整数上取归一化 Haar 测度。对奇数 $n$，赋值 $a(n)=\vtwo(3n+1)$ 满足
+\[
+\mathbb P(a(n)=k)=2^{-k},\qquad k\ge1.
+\]
+沿 Syracuse 迭代的有限赋值序列具有独立几何分布：对任意正整数 $k_1,\ldots,k_r$，相应柱集的条件概率为 $2^{-(k_1+\cdots+k_r)}$。这来自每个赋值序列对应唯一的相应二进剩余类；因此独立性属于此处指定的 $2$-进 Haar 模型，而不是任意确定性整数轨道的结论。
+
+条件于初始状态在 A11，返回分支由 $\sigma=(L;K_1,\ldots,K_m)$ 编码。其概率为
+\[
+\boxed{p_\sigma=2^{-(L+K_\Sigma)}}.
+\]
+原因是：除初始 A11 条件外，需有 $L-1$ 个后续 A11 赋值等于 $1$，再经历 $m$ 个赋值 $K_i\ge2$，并要求返回状态的赋值为 $1$。故概率为 $2^{-(L-1)}\prod_i2^{-K_i}\cdot2^{-1}$。分支概率归一化：
+\[
+\sum_{L\ge1}2^{-L}\sum_{m\ge1}\left(\sum_{k\ge2}2^{-k}\right)^m
+=1\cdot\sum_{m\ge1}2^{-m}=1.
+\]
+从而
+\[
+\mathbb P(L=\ell)=2^{-\ell},\quad\mathbb E L=2;
+\qquad \mathbb P(m=r)=2^{-r},\quad\mathbb E m=2.
+\]
+条件于某个 A01 赋值不小于 $2$，有 $\mathbb P(K_i=k)=2^{1-k}$（$k\ge2$），于是 $\mathbb E K_i=3$ 且 $\mathbb E K_\Sigma=6$。由于
+\[
+\ln\alpha_\sigma=(L+m)\ln3-(L+K_\Sigma)\ln2,
+\]
+其中 $\ln$ 表示自然对数，可得
+\[
+\boxed{\mathbb E\ln\alpha_\sigma=4\ln3-8\ln2=\ln\frac{81}{256}<0.}
+\]
+模型中每次返回平均跨越 $\mathbb E(L+m)=4$ 个 Syracuse 步，故模型中的每步平均对数乘子为
+\[
+\frac{\mathbb E\ln\alpha_\sigma}{\mathbb E(L+m)}=\ln\frac34.
+\]
+这些量与前一节的 $\log_2(27/32)$ 不同：它们对应不同映射与不同取样法；前者使用自然对数，后者使用以 $2$ 为底的对数。
+
+对固定分支，真实仿射式还给出
+\[
+\ln\frac{F(u)+1}{u+1}
+=\ln\alpha_\sigma+\ln\left(1+\frac{B_\sigma}{\alpha_\sigma(u+1)}\right).
+\]
+对固定分支，第二项在 $u\to\infty$ 时趋于零；但不能不加证明地把该极限与无界分支平均交换，更不能推断每条确定性整数轨道具有 Haar 分布。
+
+\section{首次过界输运：一个尚待证明的目标}
+陶哲轩的结果并非单纯的负漂移论证，而是将首次过界随机变量的稳定化与有限 $3$-进群上的高频估计结合起来\cite{Tao2022}。A11 返回映射提示了一个类似问题，但相应输运结论在本文中仍是猜想。
+
+固定 $\rho>1$。令 $W_{y,\rho}$ 为取值于 $\A\cap(y,y^\rho]$ 的随机变量，各点按权重 $1/u$ 归一化取样。给定阈值 $x>1$，从初值大于 $x$ 开始迭代 $F$，直至首次达到不大于 $x$ 的返回状态。为避免把未命中情形留作未定义，定义扩展状态空间中的首次过界变量 $\mathrm{Pass}_x^{\mathcal A_{11}}(u)$：若在下一次 A11 返回前到达 $1$，记录终止标记 $\dagger_1$；若返回序列永远没有到达 $\le x$ 的状态，记录标记 $\dagger_\infty$；其余情形记录首次不大于 $x$ 的 A11 返回状态。如此定义后，该变量对每个初始值均有定义。
+
+\begin{conjecture}[A11 首次过界输运猜想]\label{conj:transport}
+存在充分接近 $1$ 的 $\rho>1$ 与常数 $c>0$，使得对所有充分大的 $x$，
+\[
+ d_{\rm TV}\!\left(\mathcal L(\mathrm{Pass}_x^{\mathcal A_{11}}(W_{x,\rho})),
+ \mathcal L(\mathrm{Pass}_x^{\mathcal A_{11}}(W_{x^\rho,\rho}))\right)
+ \ll(\log x)^{-c}.
+\]
+这里 $d_{\rm TV}$ 为全变差距离，两个分布都定义在含 $\dagger_1,\dagger_\infty$ 的同一扩展状态空间上。此命题是研究目标，不是已证明定理。
+\end{conjecture}
+
+可能的路线是：利用精确仿射返回式描述偏移在模 $3^k$ 意义下的行为；分析下一节的随机仿射系统；证明适当的高频混合估计；最后把模型分布转移至按 $1/u$ 加权的整数初值。最后一步仍是主要困难。
+
+\section{\texorpdfstring{$3$-进仿射系统与傅里叶障碍}{3-进仿射系统与傅里叶障碍}}
+在平移坐标 $z=u+1$ 下，返回分支的仿射作用为
+\[
+\phi_\sigma(z)=\alpha_\sigma z+B_\sigma.
+\]
+这一区别很重要：$\phi_\sigma$ 作用在 $z=u+1$ 上，其输出是 $F(u)+1$，而不是直接把未平移的 $u$ 当作输入。分母都是 $2$ 的幂，故 $\alpha_\sigma,B_\sigma\in\mathbb Z_3$；并且
+\[
+|\alpha_\sigma|_3=3^{-(L+m)}\le\frac19.
+\]
+因此每个分支都是严格的 $3$-进压缩映射。以 $p_\sigma$ 为分支概率的独立随机仿射系统，其 $3$-进 Wasserstein 算子收缩率至多为 $1/9$，从而存在唯一平稳概率测度 $\mu$，满足
+\[
+\mu=\sum_\sigma p_\sigma(\phi_\sigma)_*\mu.
+\]
+这是独立随机分支模型的结论；把 $\mu$ 识别为确定性整数返回轨道的极限分布，还需要单独的输运定理。
+
+一次返回的偏移分布为
+\[
+\nu_B:=\sum_\sigma p_\sigma\,\delta_{B_\sigma}.
+\]
+它有一个显著原子。当 $m=1,K_1=2$ 时，$B_\sigma=b(2)=1/2$，且该值与 $L$ 无关。因此
+\[
+\nu_B(\{1/2\})\ge\sum_{L\ge1}2^{-(L+2)}=\frac14.
+\]
+对 $\mathbb Z_3$ 上的概率测度 $\nu$，定义模 $3^k$ 的特征系数
+\[
+\widehat\nu_k(\xi):=\int_{\mathbb Z_3}
+\exp\!\left(\frac{2\pi i\xi z}{3^k}\right)\,d\nu(z),
+\quad \xi\in(\mathbb Z/3^k\mathbb Z)^\times.
+\]
+$3$-进 Wiener 均方恒等式给出
+\[
+\lim_{k\to\infty}\frac{1}{2\cdot3^{k-1}}
+\sum_{\substack{\xi\bmod3^k\\3\nmid\xi}}|\widehat\nu_k(\xi)|^2
+=\sum_{z\in\mathbb Z_3}\nu(\{z\})^2.
+\]
+故
+\[
+\liminf_{k\to\infty}\frac{1}{2\cdot3^{k-1}}
+\sum_{3\nmid\xi}|\widehat{\nu_B}_k(\xi)|^2\ge\frac1{16}.
+\]
+因此，$\nu_B$ 的原始频率系数不可能全部一致趋于零。这不与陶哲轩的估计矛盾：陶的论证使用的是随深度增长的 Syracuse 随机变量，而非本文的单次返回偏移。该计算只排除了直接假设 $\nu_B$ 具有统一高频衰减的简化路线；后续需研究多次复合或平稳分布 $\mu$，并证明向整数轨道的转移。
+
+\section{固定模数 $3$-进自然密度转移与配对反集中}
+上节只证明了随机仿射系统在 $\mathbb Z_3$ 上存在唯一平稳测度。这里还可以得到更强的有限模数事实：当返回次数足够多时，复合分支斜率在模 $3^r$ 下为零，因此随机输出精确忘记初始点。更重要的是，这一事实可转移到确定性 A11 整数起点的固定模数自然密度分布。
+
+\begin{proposition}[随机模型的有限层遗忘]\label{prop:finite-level-forgetting-zh}
+对任意 $r\ge1$、$N\ge\lceil r/2\rceil$ 和任意 $z\in\mathbb Z_3$，独立 Haar 分支驱动的随机仿射链在 N 次返回后的模 $3^r$ 分布恰为 $\mu_r$，并且与初值 $z$ 无关。
+\end{proposition}
+\begin{proof}
+固定分支元组 $\boldsymbol\sigma=(\sigma_1,\ldots,\sigma_N)$，复合映射写成
+\[
+z\longmapsto A(\boldsymbol\sigma)z+C(\boldsymbol\sigma),\qquad
+v_3(A)=\sum_{j=1}^N(L_j+m_j)\ge2N\ge r.
+\]
+故初始项模 $3^r$ 为零。若初始分布取平稳测度 $\mu$，N 步后仍为 $\mu$；由于每个固定分支元组的模 $3^r$ 输出均不依赖初值，任意初值的该分布也只能是 $\mu_r$。\end{proof}
+
+\begin{theorem}[A11 固定模数自然密度转移]\label{thm:a11-finite-modulus-transfer-zh}
+固定 $r\ge1$，取 $N\ge\lceil r/2\rceil$。对任意 $a\in\mathbb Z/3^r\mathbb Z$，有
+\[
+\lim_{X\to\infty}
+\frac{\#\{u\in\A:u\le X,\ F^N(u)\text{ 有定义},\ F^N(u)+1\equiv a\pmod{3^r}\}}
+{\#\{u\in\A:u\le X\}}
+=\mu_r(a).
+\]
+并且 $F^N$ 未定义的 A11 起点集合相对自然密度为零。
+\end{theorem}
+\begin{proof}
+一个固定的有限返回分支元组确定一个有限 2-adic 赋值同余柱，其相对自然密度等于对应分支概率的乘积。对所有 N 元组求和为 1，所以对任意 $\varepsilon>0$，可取有限个元组，其概率总和至少 $1-\varepsilon$。有限个同余柱的并具有相应自然密度；令 $\varepsilon\to0$，得到确定性整数起点的分支元组分布收敛到独立分支乘积分布，同时 $F^N$ 的定义域相对自然密度为 1。
+
+固定元组后，仿射恒等式复合成
+\[
+F^N(u)+1=A(\boldsymbol\sigma)(u+1)+C(\boldsymbol\sigma).
+\]
+因 $v_3(A)\ge2N\ge r$，初始值项模 $3^r$ 消失，输出残数仅依赖分支元组。随机仿射链的元组分布相同，而命题~\ref{prop:finite-level-forgetting-zh} 已证明随机输出残数律为平稳测度的投影 $\mu_r$，故两者相等。\end{proof}
+
+下面给出 $\mu_r$ 最大原子质量的定量上界。对 $k\ge2$ 定义
+\[
+A_k(z)=1+\frac{3z-2}{2^k}.
+\]
+直接计算可得相邻赋值交换恒等式
+\[
+A_b\circ A_a(z)-A_a\circ A_b(z)=2^{-b}-2^{-a}.
+\]
+若 $a,b$ 奇偶性相反，右端是 $\mathbb Z_3$ 的单位。将每个返回块中的赋值不重叠配对为 $(K_1,K_2),(K_3,K_4),\ldots$，只保留奇偶性相反的配对。对第 i 个块的第 j 个保留配对，其交换差经后续仿射映射后的 $3$-进赋值为
+\[
+\lambda_{i,j}=m_i-2j+\sum_{\ell>i}D_\ell,
+\qquad D_\ell=L_\ell+m_\ell.
+\]
+同块内这些数相差 2；若 $i<k$，则
+\[
+\lambda_{i,j}-\lambda_{k,j'}
+=m_i-2j+\sum_{i<\ell<k}D_\ell+L_k+2j'>0.
+\]
+另外它们均严格小于总深度。因此在 J 个返回块总深度不超过 $r-2$ 的事件上，所有 $2^S$ 种交换方向产生不同的模 $3^r$ 输出。
+
+\begin{lemma}[平稳残数原子质量界]\label{lem:stationary-residue-mass-zh}
+若 $r\ge8$，令 $R=r-2$、$J=\lfloor R/6\rfloor$，则
+\[
+\boxed{m_r\le b_r:=\left(\frac{25}{29}\right)^J+4^J\left(\frac34\right)^R.}
+\]
+并且设
+\[
+c_1=\frac16\log\frac{29}{25}\approx0.0247366675,
+\quad c_2=\log\frac43-\frac16\log4\approx0.0566330123,
+\]
+则
+\[
+b_r\le\frac{29}{25}e^{-c_1R}+e^{-c_2R}
+\le\frac{54}{25}e^{-c_1(r-2)}.
+\]
+\end{lemma}
+\begin{proof}
+给定 A01 条件下，$\mathbb P(K\text{ 为偶数})=2/3$、$\mathbb P(K\text{ 为奇数})=1/3$，故一个固定配对奇偶相反的概率为 $4/9$。条件于无序数值，两种顺序等概率。令 $S_{\rm block}$ 表示一个块中的异奇偶配对数，则
+\[
+\mathbb E(2^{-S_{\rm block}}\mid m)=\left(\frac79\right)^{\lfloor m/2\rfloor}.
+\]
+又 $\mathbb P(m=q)=2^{-q}$，因此
+\[
+\mathbb E2^{-S_{\rm block}}
+=\sum_{q\ge1}2^{-q}\left(\frac79\right)^{\lfloor q/2\rfloor}
+=\frac12+\frac32\sum_{j\ge1}\left(\frac7{36}\right)^j
+=\frac{25}{29}.
+\]
+这里 $25/29$ 是精确值；历史总档中曾出现的 $27/29$ 是算术错误，现予撤回。另一方面 $D=L+m$，其中 L,m 独立且各满足 $\mathbb P(L=q)=\mathbb P(m=q)=2^{-q}$，故 $\mathbb E(4/3)^D=4$。对 J 个块应用 Markov 不等式，得到总深度超过 R 的概率不超过 $4^J(3/4)^R$。好事件上配对交换差模 $3^r$ 两两不同，故每个残数的条件质量不超过 $2^{-S}$；取期望并计入坏事件即得所述界。指数形式由 $R/6-1\le J\le R/6$ 与 $c_2>c_1$ 得到。\end{proof}
+
+\begin{corollary}[A11 自然密度反集中]\label{cor:a11-anti-concentration-zh}
+令 $N_r=\lceil r/2\rceil$，$E_r\subseteq\mathbb Z/3^r\mathbb Z$。则 $F^{N_r}(u)+1\bmod3^r$ 落入 $E_r$ 的 A11 起点相对自然密度存在，等于 $\mu_r(E_r)$，并满足
+\[
+\boxed{\delta_r(E_r)\le |E_r|b_r.}
+\]
+因此 $\mu_r$ 的支持至少有 $1/b_r$ 个剩余类。若 $0<\varepsilon<c_1$ 且 $|E_r|\le e^{(c_1-\varepsilon)(r-2)}$，则该相对自然密度随 r 趋于零。
+\end{corollary}
+\begin{proof}
+由定理~\ref{thm:a11-finite-modulus-transfer-zh}，自然密度恰为 $\mu_r(E_r)$。每个原子质量至多 $m_r\le b_r$，对集合中所有残数求和即得。支持下界与指数结论随即成立。\end{proof}
+
+\begin{corollary}[Shannon 熵线性增长]\label{cor:a11-entropy-zh}
+对 $r\ge8$，以自然对数定义的 Shannon 熵满足
+\[
+H(\mu_r)=-\sum_{a\bmod3^r}\mu_r(a)\log\mu_r(a)
+\ge c_1(r-2)-\log\frac{54}{25}.
+\]
+A11 起点经过 $\lceil r/2\rceil$ 次返回的固定模数自然密度分布具有完全相同的熵。
+\end{corollary}
+\begin{proof}
+因最大原子质量不超过 $b_r$，故 $H(\mu_r)\ge-\log b_r$。应用引理~\ref{lem:stationary-residue-mass-zh} 的指数形式，并由转移定理识别两种残数分布，即得。\end{proof}
+
+必须强调，极限次序是先固定 r、令 $X\to\infty$，再研究 r 增长；目前没有 r 随 $\log X$ 增长时的统一误差。因此这些结果没有证明固定整数 u 满足 $F^{N_r}(u)<u$，也没有排除零密度的异常轨道。Tao 的首次过界稳定化需要更强的输运输入\cite{Tao2022}。Luo–Kolpakov–al-Jammas 与 Shaik 的 2026 年预印本已研究相邻赋值配对、残数混合、端点输运和自然密度下降\cite{Luo2026,Shaik2026,ShaikTransport2026,ShaikPoly2026}。本文不主张配对交换或残数混合方法的原创性或优先权，仍需逐项比对完整文本。
+
+\section{调和分析路线：传递算子、频率递推与确定性障碍}
+前一节的 Wiener 恒等式说明，单次返回偏移分布 $\nu_B$ 有原子，因而不能期待其全部高频 Fourier 系数一致趋于零。这个结论只否定一种过于直接的路线；它并不排除多次随机仿射复合后出现更平滑的分布，也不意味着相应的平稳测度必然有原子。
+
+令分支 $\sigma$ 按 $2$-进 Haar 分支模型取值，概率为 $p_\sigma$，并定义 $3$-进仿射映射
+\[
+T_\sigma(z)=\alpha_\sigma z+B_\sigma,\qquad z\in\mathbb Z_3.
+\]
+由于 $L+m\ge2$，有 $\alpha_\sigma\in9\mathbb Z_3$，即 $|\alpha_\sigma|_3\le1/9$。若该随机迭代系统存在平稳概率测度 $\mu$，则它满足
+\[
+\mu=\sum_\sigma p_\sigma(T_\sigma)_*\mu.
+\]
+对有限商群 $\mathbb Z/3^k\mathbb Z$ 上的加法特征 $\chi_{k,\xi}(z)=\exp(2\pi i\xi z/3^k)$，相应 Fourier 系数应满足传递关系
+\[
+\widehat\mu_k(\xi)=\sum_\sigma p_\sigma\,
+\chi_{k,\xi}(B_\sigma)\,\widehat\mu_k(\alpha_\sigma\xi),
+\]
+其中 $\alpha_\sigma$ 的分母是 $2$ 的幂，故在模 $3^k$ 下可逆地解释为 $3$-进整数；右侧频率按模 $3^k$ 约化。这个式子是可研究的起点，而不是已得到的衰减估计。
+
+一个可能的研究计划是：
+\begin{enumerate}[label=\textup{(H\arabic*)}]
+\item 对分支按有限深度截断，精确计算复合偏移 $C_k$ 的模 $3^r$ 分布，并量化截断误差；
+\item 研究复合传递算子在零均值函数空间上的谱隙，或证明某种平均 Fourier 能量随深度下降；
+\item 若能得到平稳测度或复合偏移分布的定量混合，进一步证明其在适当尺度上对剩余类近似均匀；
+\item 另行建立从随机剩余类统计到确定性整数轨道的输运定理，排除一条特殊整数轨道长期躲避下降分支的可能。
+\end{enumerate}
+
+这里有两个关键限制。第一，$3$-进收缩本身不等于 Fourier 衰减：仿射映射的收缩可能把质量压向少数剩余类；第二，即使证明随机系统的平稳测度具有良好的 Fourier 衰减，也只给出模型分布的信息，不能自动推出真实整数轨道具有相同的统计分布。最后一步仍需要确定性的输运或轨道覆盖论证。因此，调和分析提供了一个可精确表述的研究方向，但目前尚未给出考拉兹猜想的证明。
+
+\section{计算基底、确定性下降义务与有限区间诊断}
+计算可用于测试分支恒等式、搜寻 Lyapunov 函数或提供有限基底，但不能单独处理所有更大的整数。Bařina 的公开验证项目报告：所有满足 $1\le n<2075\cdot2^{60}$ 的整数均已验证会进入 $1\to4\to2\to1$ 循环；其项目页也注明该范围约为 $2^{71.02}$，并列出公开源代码\cite{BarinaProject,Barina2025}。本文没有在本次复核中独立重跑这一超大规模计算或审计其完整证书，因此将其作为外部报告的有限计算基底，而不是本文重新验证的定理。
+
+\paragraph{计算引理 5（外部计算基底）。}
+\[
+\text{每个 }1\le n<B_0,\quad B_0=2075\cdot2^{60},
+\text{ 都到达 }1\to4\to2\to1.
+\]
+在接受这一外部有限验证的前提下，强归纳可把完整猜想缩减为下述确定性命题：
+\[
+\tag{A11-D}
+\begin{gathered}
+\text{每个 }u\in\A,\ u\ge B_0,\text{ 要么轨道到达 }1,\\
+\text{要么存在有限个已定义的返回，使某个 }F^k(u)<u.
+\end{gathered}
+\]
+对一段实际可实现的 $k$ 次返回分支 $(\sigma_0,\ldots,\sigma_{k-1})$，反复代入仿射式得到
+\[
+F^k(u_0)+1=A_k(u_0+1)+C_k,
+\qquad A_k=\prod_{i=0}^{k-1}\alpha_i,
+\]
+\[
+C_k=\sum_{i=0}^{k-1}B_i\prod_{\ell=i+1}^{k-1}\alpha_\ell>0.
+\]
+若 $A_k<1$，则只要 $(1-A_k)(u_0+1)>C_k$，就有 $F^k(u_0)<u_0$。恒等式是精确的；缺失的是对每个充分大的 A11 起点，都能找到这样一段分支并对偏移作统一控制的证明。
+
+\begin{proposition}[一个充分的统一分支条件]\label{prop:uniform}
+假设存在常数 $k_0\ge1$、$\theta<1$、$C_0<\infty$ 与 $X_0$，使得每个 $u\ge X_0$ 要么在 $k_0$ 次返回前到达终止状态，要么存在长度 $1\le k\le k_0$ 的实际返回分支段，满足
+\[
+A_k\le\theta,\qquad C_k\le C_0.
+\]
+则当 $(1-\theta)(u+1)>C_0$ 时，轨道要么到达 $1$，要么有有限步返回满足 $F^k(u)<u$。
+\end{proposition}
+\begin{proof}
+由分支复合恒等式，$F^k(u)+1\le\theta(u+1)+C_0<u+1$，故严格下降成立。
+\end{proof}
+
+一个自然的 Lyapunov 候选为 $V(u)=\ln(u+1)+h(\omega(u))$，其中 $\omega(u)$ 记录有限个二进剩余类或分支类型，而 $h$ 有界。其精确变化为
+\[
+V(F(u))-V(u)=\ln\left(\alpha_\sigma+\frac{B_\sigma}{u+1}\right)
++h(\omega(F(u)))-h(\omega(u)).
+\]
+可以在有限分支模型上用线性规划或整数约束搜寻 $h$；但任何证明都仍需严谨处理有限模型未覆盖的长连续段与大赋值。
+
+\paragraph{有限区间诊断（不是渐近定理）。}
+对每个 $u\in\A\cap[1,X]$ 做精确整数枚举；在返回前到达 $1$ 的终止轨道不计入返回分支的平均值。下表中的对数为自然对数。
+\begin{center}
+\small
+\begin{tabular}{r|r|r|r|r|r}
+\toprule
+$X$ & $\#\mathrm{A11}$ & $\#\mathrm{return}$ & $\#\mathrm{terminal}$ & $\mathrm{mean}\ln\alpha$ & $\mathrm{mean}\ln\frac{F(u)+1}{u+1}$\\
+\midrule
+$10^4$ & 2500 & 2455 & 45 & $-1.042955$ & $-1.034877$\\
+$10^5$ & 25000 & 24838 & 162 & $-1.089783$ & $-1.087477$\\
+$10^6$ & 250000 & 249484 & 516 & $-1.126856$ & $-1.126135$\\
+\bottomrule
+\end{tabular}
+\end{center}
+在这些截断处，增长返回的比例约为 $0.34$；Haar 模型基准为 $\ln(81/256)\approx-1.150728$。表中数据可由随附的整数枚举脚本复算，但这些有限样本不能排除稀疏例外轨道，也不能代替统一分支不等式。
+
+\section{完整分支词的整数化与周期闭合}
+对分支 $\sigma=(L;K_1,\ldots,K_m)$，记
+\[
+S=\sum_iK_i,\quad Q=L+m,\quad D=L+S,
+\]
+\[
+H_\sigma=\sum_{i=1}^m(2^{K_i-1}-1)3^{m-i}2^{K_1+\cdots+K_{i-1}},
+\qquad J_\sigma=2^{L-1}H_\sigma.
+\]
+则 $H_\sigma$ 为正奇数。令 $y=(u+1)/4$、$y'=(F(u)+1)/4$，完整返回关系等价于
+\begin{equation}\label{eq:integer-return-cn}
+\boxed{2^D y'=3^Qy+J_\sigma.}
+\end{equation}
+固定分支的定义域对应一个模 $2^{S+1}$ 的奇数剩余类。因此，任意预先指定的有限合法返回词对应非空二进制 $2$-进柱集，并有无穷多个正整数起点实现。不能仅凭某分支在 Haar 模型下很稀少就将其从确定性问题中删去。
+
+对长度 $p$ 的分支词，逐块记为 $D_i,Q_i,J_i$，并令 $D=\sum_iD_i$、$Q=\sum_iQ_i$。复合关系为
+\[
+2^D y_p=3^Qy_0+H_{\boldsymbol\sigma},
+\quad
+H_{\boldsymbol\sigma}=\sum_{i=0}^{p-1}J_i2^{\sum_{j<i}D_j}3^{\sum_{j>i}Q_j}>0.
+\]
+若为周期，则 $y_p=y_0$，故
+\begin{equation}\label{eq:word-cycle-cn}
+\boxed{(2^D-3^Q)y_0=H_{\boldsymbol\sigma}.}
+\end{equation}
+因此必须有 $2^D>3^Q$，且 $2^D-3^Q$ 整除完整正偏移。实际周期还须满足每个分支的逐块同余合法性。这是固定词的精确整除障碍，不是任意词已被全部排除的证明。
+
+\section{周期最大点给出的严格前缀约束}
+设 $u_0,\ldots,u_{p-1}$ 是实际完整返回周期，并从最大的 A11 状态开始编号。令 $z_i=u_i+1$。前 $k$ 块复合为
+\[
+z_k=A_kz_0+C_k,\quad A_k=\prod_{i=0}^{k-1}\alpha_i,
+\]
+\[
+C_k=\sum_{i=0}^{k-1}B_i\prod_{j=i+1}^{k-1}\alpha_j>0.
+\]
+由最大点定义 $z_k\le z_0$，而 $C_k\ge B_{k-1}\ge1/2$。于是每个非空前缀均满足
+\begin{equation}\label{eq:prefix-gap-cn}
+\boxed{1-A_k\ge\frac{1}{2z_0}>0.}
+\end{equation}
+写 $A_k=3^{Q_k}/2^{D_k}$，可得整数间隙
+\[
+2^{D_k}-3^{Q_k}\ge\left\lceil\frac{2^{D_k}}{2z_0}\right\rceil.
+\]
+这比仅要求整个周期乘子小于 $1$ 更强，而且不依赖低高度条件。
+
+\section{最小反例逆像屏障与低高度十二符号系统}
+假设存在最小非收敛正整数 $M$。则 $M$ 为奇数且属于 A11，轨道上的奇数状态均不小于 $M$；直接核验小于 $23$ 的奇数可得 $M\ge23$。并且 $M\not\equiv2\pmod3$，否则 $(2M-1)/3$ 是映到 $M$ 的更小奇数非收敛前驱。
+
+对任一奇数 Syracuse 步 $x\mapsto y$，令 $K=v_2(3x+1)$。取唯一 $a\in\{1,2\}$ 使 $2^ay\equiv1\pmod3$，则
+\[
+x^-=(2^ay-1)/3\ge M,\qquad K=a+2t,
+\]
+且
+\[
+x=4^t x^-+\frac{4^t-1}{3}.
+\]
+所以
+\begin{equation}\label{eq:inverse-barrier-cn}
+\boxed{x<4^{r+1}M\Longrightarrow K\le2(r+1).}
+\end{equation}
+特别地，在首个高度带 $M\le x<4M$ 中，必有 $K=2$。
+
+若假想最小反例周期的所有 A11 状态和所有局部奇数峰值都低于 $4M$，则每个 A01 赋值 $K_i=2$、$L\le3$，且 $m\le4$。因此仅余十二个符号
+\[
+\mathcal S=\{(L,m):L=1,2,3,\ m=1,2,3,4\}.
+\]
+其斜率与偏移为
+\[
+\alpha_{L,m}=\frac{3^{L+m}}{2^{L+2m}},\qquad B_m=2(1-(3/4)^m),
+\]
+并且令 $u_i+1=2^{L_i+1}q_i$，$q_i$ 为奇数，有
+\begin{equation}\label{eq:low-rec-cn}
+q_{i+1}=\frac{3^{L_i+m_i}q_i+4^{m_i}-3^{m_i}}{2^{2m_i+L_{i+1}}}.
+\end{equation}
+周期闭合给出
+\[
+(2^b-3^a)q_0=C,
+\quad a=\sum_i(L_i+m_i),\quad b=\sum_i(L_i+2m_i),
+\]
+\[
+C=\sum_{i=0}^{p-1}(4^{m_i}-3^{m_i})2^{\sum_{j<i}(2m_j+L_{j+1})}3^{\sum_{j>i}(L_j+m_j)}.
+\]
+商必须是正奇数且至少为 $3$。
+
+此前已对全部 $12^p$ 个词作 $p\le7$ 的精确整数枚举；本轮又对满足最大点前缀符号条件 $A_k<1$ 的词推进到 $p=8$。复现结果如下：
+\begin{center}\small
+\begin{tabular}{r|r|r}
+$p$&前缀筛后候选词数&整除闭合解数\\\hline
+1&5&0\\2&40&0\\3&364&0\\4&3,602&0\\5&36,041&0\\6&374,652&0\\7&3,946,768&0\\8&41,969,865&0
+\end{tabular}
+\end{center}
+代码只强制每个前缀乘子 $A_k<1$，没有强制式 \eqref{eq:prefix-gap-cn} 中依赖未知最大值 $z_0$ 的定量间隙。该结果是一项低高度十二符号子系统中的精确有限计算，不排除更长词、高高度周期或无界非周期轨道。代码使用固定宽度多精度整数实现，尚未由 Lean 内核核验。
+
+\subsection{十二符号受限系统的周期数量上界}\label{sec:low-counting-cn}
+十二符号化约还给出一个周期数量的定量上界。它是计数定理，不是周期不存在定理。对符号 $s=(L,m)$，令
+\[
+ \ell(s)=L+2m\le11,\qquad
+ g(s)=\log\alpha_{L,m}=(L+m)\log3-(L+2m)\log2.
+\]
+对词 $\omega=(s_1,\ldots,s_n)$，记 $R(\omega)=\sum_i\ell(s_i)$、$G(\omega)=\sum_i g(s_i)$。若一个受限周期从最大 A11 起点开始排列，则由正偏移前缀恒等式，每个非空前缀均有 $G(\omega)<0$。
+
+取 $d=9/16,t=11/8$，定义权重
+\[
+ w_{L,m}=2^{-d(L+2m)}e^{-t g(L,m)}
+ =\left(\frac{2^{13(L+2m)}}{3^{22(L+m)}}\right)^{1/16}.
+\]
+下表给出严格的百万分之一向上界 $w_{L,m}<n_{L,m}/10^6$：
+\[
+\begin{array}{c|rrrr}
+ L\backslash m&1&2&3&4\\\hline
+ 1&264045&179809&122446&83383\\
+ 2&102382&69720&47478&32331\\
+ 3&39698&27034&18410&12537
+\end{array}
+\]
+每个数值均由纯整数不等式核验：
+\[
+ (n_{L,m}-1)^{16}3^{22(L+m)}
+ <10^{96}2^{13(L+2m)}
+ <n_{L,m}^{16}3^{22(L+m)}.
+\]
+十二个向上界分子之和为 $999273$，所以
+\[
+ Z=\sum_{L=1}^{3}\sum_{m=1}^{4}w_{L,m}<0.999273<1.
+\]
+令 $\pi_{L,m}=w_{L,m}/Z$。对每个从最大点出发且前缀合法的词，
+\[
+ \pi(\omega)=Z^{-n}2^{-dR(\omega)}e^{-tG(\omega)}
+ >2^{-dR(\omega)},
+\]
+因为 $Z<1$ 且 $G(\omega)<0$。
+
+给定 $X\ge3$，令 $T=\lceil\log_2(X+1)\rceil$。在每个周期编码中，于累计长度 $R(\omega)$ 首次达到 $T$ 时截断。每个符号长度至多 $11$，故停止词满足 $T\le R(\omega)\le T+10$。停止词族前缀无关，概率分布 $\pi$ 的 Kraft 不等式给出 $\sum_\omega\pi(\omega)\le1$。因此
+\[
+ \#\{\omega\}\,2^{-d(T+10)}<1,
+ \qquad
+ \#\{\omega\}\le2^{d(T+10)}
+ \le2^{99/16}(X+1)^{9/16}.
+\]
+
+对应的逆分支为
+\[
+ \phi_{L,m}(z')=
+ \frac{2^{L+2m}z'-2^{L+1}(4^m-3^m)}{3^{L+m}}.
+\]
+当 $z',z''\in4\mathbb Z_2$ 时，差 $\phi_{L,m}(z')-\phi_{L,m}(z'')$ 在 $\mathbb Z_2$ 中被 $2^{L+2m+2}$ 整除。因此停止词的累计编码长度至少为 $T$ 时，最大起点被限制在一个模 $2^{R(\omega)+2}>X+1$ 的单一剩余类中；区间 $u\le X$ 中至多有一个这样的最大起点。一个确定映射下的最大点至多属于一个周期。于是
+\begin{equation}\label{eq:cycle-count-9-16-cn}
+ \boxed{\#\mathcal C_{12}(X)\le2^{99/16}(X+1)^{9/16},}
+\end{equation}
+其中 $\mathcal C_{12}(X)$ 只计最大 A11 起点不超过 $X$ 的十二符号受限周期。这个上界允许稀疏周期存在，也不覆盖高高度符号或非周期轨道。
+
+\section{高度带周期排除：偏移望远镜消去高度比}
+这是当前档案中最重要的条件性周期排除。必须将高度定义为假想周期中\emph{全部奇数 Syracuse 状态}（包括 A01 局部峰值）的最大值 $H_{\rm cyc}$，而不能只取 A11 状态的最大值。设
+\[
+4^RM\le H_{\rm cyc}<4^{R+1}M,\qquad A=4^{R+1}.
+\]
+从第 $i$ 个 A11 连续段的末端 $u_i=4q_i-1$ 出发，完整 A01 桥有 $m_i$ 个状态、赋值总和 $S_i$ 和正奇数偏移 $H_i$，满足 $0<H_i<2^{S_i}$。设下一 A11 起点坐标为 $y_i'$，并记 $b_i=v_2(y_i')=L_{i+1}-1$。下一段末端参数为 $q_{i+1}=3^{b_i}y_i'/2^{b_i}$。精确递推为
+\begin{equation}\label{eq:q-eps-cn}
+2^{S_i+b_i+1}q_{i+1}=3^{m_i+b_i+1}q_i+3^{b_i}H_i.
+\end{equation}
+因此
+\[
+q_{i+1}=\lambda_iq_i+\epsilon_i,
+\quad\lambda_i=\frac{3^{m_i+b_i+1}}{2^{S_i+b_i+1}},
+\quad\epsilon_i=\frac{3^{b_i}H_i}{2^{S_i+b_i+1}}.
+\]
+并有
+\[
+0<\epsilon_i<\frac{3^{b_i}}{2^{b_i+1}},\qquad 3^{b_i}\mid q_{i+1}.
+\]
+设周期含 $p$ 个返回块，$q_p=q_0$，$\Lambda=\prod_i\lambda_i=3^Q/2^D<1$。复合递推为
+\[
+q_0=\Lambda q_0+\sum_{i=0}^{p-1}\epsilon_i\prod_{j=i+1}^{p-1}\lambda_j.
+\]
+由于 $\epsilon_j>0$，有 $\lambda_jq_j<q_{j+1}$，所以
+\[
+\prod_{j=i+1}^{p-1}\lambda_j<\frac{q_p}{q_{i+1}}=\frac{q_0}{q_{i+1}}.
+\]
+除以 $q_0$ 得到关键望远镜估计
+\begin{equation}\label{eq:telescoped-gap-cn}
+\boxed{0<1-\Lambda<\sum_{i=0}^{p-1}\frac{\epsilon_i}{q_{i+1}}.}
+\end{equation}
+它消去了此前粗界中整个高度比因子。
+
+因 $u_{i+1}=4q_{i+1}-1\ge M$，且采用 Barina 项目公开的有限验证基线 $M\ge2075\cdot2^{60}>2^{71}$；下文数值界仅使用其较弱推论 $M>2^{71}$ \cite{Barina2025,BarinaProject}，有 $q_{i+1}>M/4>2^{69}$。再利用 $3^{b_i}\mid q_{i+1}$，可得
+\[
+\frac{\epsilon_i}{q_{i+1}}<\min\left(\frac{3^{b_i}}{2^{b_i+70}},\frac1{2^{b_i+1}}\right).
+\]
+若 $b\le43$，第一项递增并在 $b=43$ 取最大值；若 $b\ge44$，第二项不超过 $2^{-45}$，且 $3^{43}>2^{68}$。因此对所有 $b\ge0$，
+\begin{equation}\label{eq:gamma-cn}
+\boxed{\frac{\epsilon_i}{q_{i+1}}<\gamma:=\frac{3^{43}}{2^{113}}.}
+\end{equation}
+合并得高度无关的周期必要条件
+\begin{equation}\label{eq:uniform-gap-cn}
+\boxed{0<1-\Lambda<p\frac{3^{43}}{2^{113}}.}
+\end{equation}
+该证明不要求 $a_*=\min_i v_3(q_i)$ 等于 $6$，也不要求末尾赋值的奇偶固定。
+
+\subsection{精确的对数间隙证书}
+使用反双曲正切级数及有理余项界，可精确验证
+\[
+\frac{125573666586150569315490533898}{2^{96}}<\log_2 3<\frac{125573666586150569315490533899}{2^{96}}.
+\]
+对所有 $1\le Q\le150,000,000$ 的精确 128 位整数扫描进一步验证
+\[
+\{Q\log_2 3\}<1-2^{-27}.
+\]
+若 $\Lambda=3^Q/2^D<1$，则 $D$ 为严格大于 $Q\log_2 3$ 的整数，从而
+\[
+1-\Lambda>1-2^{-2^{-27}}>2^{-28}.
+\]
+而当 $p\le117851=\lfloor(2^{85}-1)/3^{43}\rfloor$ 时，$p\gamma<2^{-28}$，与上式矛盾。因此得到：
+\begin{theorem}[统一周期块数障碍]
+在最小反例假设及外部有限验证基线 $M>2^{71}$ 下，若一个假想完整返回周期同时满足
+\[
+p\le117851,\qquad Q=\sum_i(m_i+b_i+1)\le150,000,000,
+\]
+则该周期不可能存在。
+\end{theorem}
+该定理只排除有限长度范围，不排除 $Q>150,000,000$ 的周期，也不排除无界非周期轨道。
+
+\subsection{高度指数上界与 $R=12$ 的位置}
+因为 $H_{\rm cyc}<AM$，A11 连续段局部峰值满足 $(3/2)^{L_i}(u_i+1)=P_i+1$，且 $u_i\ge M$，故
+\[
+L_i\le L_R:=\max\{L\ge1:(3/2)^L<A\}.
+\]
+A01 桥每一步满足 $x_{j+1}-1\le(3/4)(x_j-1)$。结合 $M>2^{71}$ 的精确端点修正，得到
+\[
+m_i\le m_R:=\max\{m\ge1:A(3/4)^m>1\}.
+\]
+又 $b_i=L_{i+1}-1\le L_R-1$，所以
+\[
+Q_i=m_i+b_i+1\le m_R+L_R,\qquad Q\le p(L_R+m_R).
+\]
+若 $L_R\le44$，逐项偏移界可用 $b_i\le L_R-1$ 加强，得
+\[
+p_{\rm gap}(R)=\left\lfloor\frac{2^{L_R+41}-1}{3^{L_R-1}}\right\rfloor.
+\]
+若 $L_R\ge44$，使用统一界得到 $p_{\rm gap}=117851$。另有
+\[
+p_Q(R)=\left\lfloor\frac{150,000,000}{L_R+m_R}\right\rfloor,
+\qquad p_{\max}(R)=\min(p_{\rm gap}(R),p_Q(R)).
+\]
+由随包精确 Fraction/整数程序验证 $R=0,\ldots,154$ 的所有数值，选取关键行如下：
+\begin{center}\small
+\begin{tabular}{r|r|r|r|r}
+$R$&$L_R$&$m_R$&每块 $Q_i$ 上界&排除周期块数 $p_{\max}$\\\hline
+0&3&4&7&21,428,571\\
+1&6&9&15&10,000,000\\
+2&10&14&24&6,250,000\\
+3&13&19&32&4,687,500\\
+4&17&24&41&3,658,536\\
+5&20&28&48&3,125,000\\
+6&23&33&56&2,678,571\\
+7&27&38&65&2,307,692\\
+8&30&43&73&2,054,794\\
+9&34&48&82&1,829,268\\
+10&37&53&90&1,666,666\\
+11&41&57&98&397,749\\
+12&44&62&106&117,851\\
+153&526&742&1,268&117,851\\
+154&529&746&1,275&117,647
+\end{tabular}
+\end{center}
+因此，$R=0,\ldots,153$ 的每个高度带均排除 $p\le117851$ 的周期；$R=154$ 排除 $p\le117647$。$R=12$ 是 $L_R=44$、统一单项偏移界开始接管的临界层。这里不能误写成“无条件证明了任何周期必须满足 $R\ge12$”；严格结论是上述按高度层给出的周期长度排除。$R\ge155$ 的公式仍可逐层计算，但当前完整核验表只到 $R=154$。
+
+\section{$a_*=6$ 的特殊估计及历史勘误}
+此前还对 $R=1$ 且端点最小 $3$-进赋值 $a_*=6$ 的周期作过专门分析。赋值递推迫使 $L=6$、$b=5$、末尾 $K_m=3$，其余 $K_j\in\{2,3,4\}$，且 $m\le9$。写 $q_i=3^6s_i$ 后，端点公式为 $u_i=4q_i-1=2916s_i-1$，所以 $s_i>M/2916$。因此
+\[
+0<1-\Lambda<243p/M<p/2^{63}.
+\]
+结合相同的 $Q\le150,000,000$ 对数间隙扫描，可排除 $R=1,a_*=6$ 子情形下 $p\le10,000,000$。此项现已被前述不依赖 $a_*=6$ 的统一望远镜结果覆盖，保留为独立交叉核验。
+
+\section{A31：高三进端点赋值层的排除}
+
+本节整理此前 Eliahou 剩余候选点分析中已经完成的 A31 证明。这里的参数 $a_*$ 与单步 A01 的二进赋值必须严格区分。
+
+对一个假想的非平凡完整 A11 返回周期，记其奇数端点参数为 $q_i$，并定义
+\[
+ \boxed{a_*:=\min_i v_3(q_i).}
+\]
+因此，$a_*\ge31$ 表示周期中每一个端点参数都被 $3^{31}$ 整除。它不是说每一个 A01 状态的 $v_2(3n+1)$ 都至少或至多为某个数。
+
+此前 Eliahou 候选点约化已证明以下两条结构估计（原推导中的式 (12) 与式 (17)）：
+\begin{align}
+ a_*\ge31&\quad\Longrightarrow\quad L_{\min}\ge23,
+ \label{eq:zh-A31-Lmin}\\
+ u_{\min}+1&<\frac{3D_0}{136\varepsilon_0}.
+ \label{eq:zh-A31-upper}
+\end{align}
+其中 $u_{\min}$ 是该约化中选取的端点状态，$q_{\min}$ 是其正奇数参数，并且
+\[
+ u_{\min}+1=2^{L_{\min}+1}q_{\min}.
+\]
+第一个剩余 Eliahou 候选为
+\[
+ (b,c)=(689,2422),\qquad
+ D_0=217,976,794,617,\qquad
+ Q_0=137,528,045,312,
+\]
+并定义
+\begin{equation}
+ \varepsilon_0:=1-\frac{3^{Q_0}}{2^{D_0}}.
+ \label{eq:zh-A31-epsilon}
+\end{equation}
+
+\begin{lemma}[Eliahou 间隙的严格有理下界]
+\label{lem:zh-A31-gap}
+有
+\[
+ \boxed{\varepsilon_0>8.98\times10^{-13}.}
+\]
+\end{lemma}
+\begin{proof}
+对 $0<x<1$，定义
+\[
+ P_{48}(x):=2\sum_{k=0}^{47}\frac{x^{2k+1}}{2k+1},
+ \qquad
+ R_{48}(x):=\frac{2x^{97}}{97(1-x^2)}.
+\]
+由正项级数展开及几何级数控制余项，
+\[
+ P_{48}(x)<2\operatorname{artanh}x<P_{48}(x)+R_{48}(x).
+\]
+又因 $\ln3=2\operatorname{artanh}(1/2)$、
+$\ln2=2\operatorname{artanh}(1/3)$，故有严格有理数夹逼
+\[
+ \frac{P_{48}(1/2)}{P_{48}(1/3)+R_{48}(1/3)}
+ <\lambda:=\log_2 3<
+ \frac{P_{48}(1/2)+R_{48}(1/2)}{P_{48}(1/3)}.
+\]
+将这些有理数进行整数交叉相乘，得到
+\[
+ \frac{N}{2^{96}}<\lambda<\frac{N+1}{2^{96}},
+ \qquad N=125573666586150569315490533898.
+\]
+资源包中的脚本仅用精确有理数运算复现这一夹逼。于是
+\[
+ \begin{aligned}
+ \delta_0&:=D_0-Q_0\lambda\\
+ &>D_0-\frac{Q_0(N+1)}{2^{96}}\\
+ &=\frac{102717984376109824}{79228162514264337593543950336}>0.
+ \end{aligned}
+\]
+又因 $3^{Q_0}/2^{D_0}=2^{-\delta_0}$，
+\[
+ \varepsilon_0=1-e^{-(\log2)\delta_0}.
+\]
+使用严格不等式 $\log2>693/1000$ 及
+$1-e^{-x}>x/(1+x)$（$x>0$），得到
+\[
+ \varepsilon_0>
+ \frac{(693/1000)\delta_L}{1+(693/1000)\delta_L}
+ >\frac{898}{10^{15}}=8.98\times10^{-13},
+ \qquad
+ \delta_L:=\frac{102717984376109824}{2^{96}}.
+\]
+同一正项级数还给出 $\ln2>P_{48}(1/3)>693/1000$。最后的有理数比较均可通过整数交叉相乘验证；资源包中的脚本 \texttt{verify\_A31.py} 对这些比较进行精确复核。
+\end{proof}
+
+\begin{theorem}[A31：高三进端点赋值层不存在非平凡周期]
+\label{thm:zh-A31}
+不存在满足
+\[
+ \boxed{a_*:=\min_i v_3(q_i)\ge31}
+\]
+的非平凡正整数考拉兹周期。等价地，任何假想非平凡周期在该完整 A11 返回编码下都必须满足 $a_*\le30$。
+\end{theorem}
+\begin{proof}
+反设 $a_*\ge31$。则 $3^{31}\mid q_{\min}$，从而 $q_{\min}\ge3^{31}$。由式~\eqref{eq:zh-A31-Lmin}，有 $L_{\min}\ge23$。因此
+\[
+ \begin{aligned}
+ u_{\min}+1
+ &=2^{L_{\min}+1}q_{\min}\\
+ &\ge2^{24}3^{31}\\
+ &=10,362,839,986,909,376,151,552.
+ \end{aligned}
+\]
+另一方面，由式~\eqref{eq:zh-A31-upper} 和引理~\ref{lem:zh-A31-gap}，
+\[
+ \begin{aligned}
+ u_{\min}+1
+ &<\frac{3D_0}{136\varepsilon_0}\\
+ &<\frac{3\cdot217,976,794,617}{136\cdot8.98\times10^{-13}}\\
+ &<5.355\times10^{21}.
+ \end{aligned}
+\]
+但
+\[
+ 10,362,839,986,909,376,151,552
+ >5,355,000,000,000,000,000,000,
+\]
+与上述上下界矛盾。因此 $a_*\ge31$ 的非平凡周期不存在。
+\end{proof}
+
+\begin{remark}[A31 的准确范围]
+A31 排除的是以 $a_*:=\min_i v_3(q_i)$ 定义的高三进端点赋值周期层。因此，任何假想非平凡周期必须满足 $a_*\le30$。这并不意味着周期中每一个 A01 状态的单步二进赋值 $v_2(3n+1)$ 都不超过 $30$；两种赋值不可混用。下文单独陈述局部 A01 指数上界及其周期规模推论，明确保留其独立前提。
+\end{remark}
+
+\section{独立的 A01 二进赋值上界与局部极小值数量下界}
+\label{sec:local-A01-cap}
+
+前述 A31 定理约束的是端点参数 $q_i$ 的最小\emph{三进赋值}，并不直接约束每一个 A01 单步的\emph{二进赋值}。因此，下面的周期规模估计需要一个独立的局部输入。
+
+采用捷径映射
+\[
+T(n)=\begin{cases}(3n+1)/2,&n\text{ 为奇数},\\ n/2,&n\text{ 为偶数}.\end{cases}
+\]
+对一个假想非平凡周期，记 $K$、$L$ 分别为一个周期内按重数计算的奇数成员数与偶数成员数，记 $M$ 为 $m$-cycle 文献中标准意义下的局部极小值数量。
+
+\begin{lemma}[奇偶成员数量不等式]\label{lem:odd-even-count}
+每个非平凡周期都满足
+\[
+\boxed{L>K\log_2(3/2).}
+\]
+\end{lemma}
+\begin{proof}
+沿完整周期将 $T(n)/n$ 相乘，得到
+\[
+1=2^{-(K+L)}\prod_{n\text{ 为周期奇数成员}}\left(3+\frac1n\right).
+\]
+每个奇数成员都是正整数，因此每个乘积因子严格大于 $3$。故 $2^{K+L}>3^K$，等价于所述不等式。
+\end{proof}
+
+\begin{hypothesis}[独立的局部 A01 上界 $\mathrm{A01Cap}_{30}$]\label{hyp:A01Cap30}
+对假想非平凡周期中每个极大奇数块末尾的 A01 奇数状态 $n_i$，假设
+\[
+\boxed{v_2(3n_i+1)\le30.}
+\]
+这是一个局部二进赋值命题，不是定理~\ref{thm:zh-A31} 中 $a_*=\min_i v_3(q_i)$ 的推论。
+\end{hypothesis}
+
+\begin{lemma}[A01 上界控制偶数成员数]\label{lem:A01-even-cap}
+在假设~\ref{hyp:A01Cap30} 下，
+\[
+L\le29M.
+\]
+\end{lemma}
+\begin{proof}
+每个局部极小值区间恰有一个 A01 奇数状态 $n_i$，它是该极大奇数块的末项。令 $a_i=v_2(3n_i+1)$。在捷径映射下，从 $n_i$ 进行一次奇数映射后，恰好还剩 $a_i-1$ 次偶数除法，才到达下一个奇数成员。因此该区间贡献 $\ell_i=a_i-1\le29$ 个偶数成员。$M$ 个区间将周期中的偶数成员全部且不交叠地分割，故
+\[
+L=\sum_{i=1}^M\ell_i\le29M.
+\]
+\end{proof}
+
+\begin{theorem}[条件性的局部极小值数量下界]\label{thm:conditional-M-bound}
+在假设~\ref{hyp:A01Cap30} 下，结合 Hercher 推论 29 与已发表的 $2^{71}$ 以下有限验证，每个假想非平凡周期都满足
+\[
+\boxed{M\ge2,773,529,095.}
+\]
+特别地，
+\[
+M>2,773,517,242.
+\]
+\end{theorem}
+\begin{proof}
+Hercher 的推论 29 表明：若验证所有不超过 $3\cdot2^{69}$ 的初始值均收敛，则任何非平凡周期至少有
+\[
+K\ge137,500,000,000
+\]
+个奇数成员。Bařina 已发表的计算验证覆盖所有小于 $2^{71}$ 的初始值，且 $3\cdot2^{69}<2^{71}$，故该下界适用\cite{Hercher2023,HercherCorrigendum2026,Barina2025,BarinaProject}。
+
+使用精确有理数对数下界
+\[
+\log_2(3/2)>\frac{46797}{80000}=0.5849625.
+\]
+其证书是整数不等式
+\[
+3^{80000}>2^{126797},
+\]
+其中 $126797=80000+46797$。由引理~\ref{lem:odd-even-count}，
+\[
+80000L>46797K\ge46797\cdot137,500,000,000
+=80,432,343,750\cdot80,000.
+\]
+因 $L$ 为整数，
+\[
+L\ge80,432,343,751.
+\]
+再由引理~\ref{lem:A01-even-cap}，$L\le29M$，所以
+\[
+M\ge\left\lceil\frac{80,432,343,751}{29}\right\rceil
+=2,773,529,095.
+\]
+证毕。
+\end{proof}
+
+\begin{remark}[两个截断命题的逻辑区分]
+定理~\ref{thm:zh-A31} 排除的是满足 $\min_i v_3(q_i)\ge31$ 的周期。定理~\ref{thm:conditional-M-bound} 则使用每个 A01 终止点的二进赋值 $v_2(3n_i+1)$ 上界。两者不能互相替代。因此，$M$ 的数值下界依赖独立的局部 A01 上界，不能仅从高三进赋值 A31 定理推出。
+\end{remark}
+
+\section{非周期逃逸轨道的必要条件}
+正整数确定映射的非终止轨道若有界，则因取值集合有限而重复，进而最终周期化；若没有重复，则对每个有限 $B$ 最终离开 $[1,B]$，即轨道趋于无穷。因此全局问题分成周期与无界非周期轨道两支。
+
+若为非周期轨道，某个返回块若满足 $\alpha<1$，则 $F(u)\le u$；等号会重复状态，故该步严格下降。正整数轨道不可能永远严格下降，所以非周期非终止轨道必须有无穷多个 $\alpha>1$ 的增长块。由 $S=\sum K_i\ge2m$，
+\[
+3^{L+m}>2^{L+S}\ge2^{L+2m}
+\]
+推出
+\[
+(\log_2 3-1)L>(2-\log_2 3)m,
+\quad L>0.709511\ldots m.
+\]
+在奇数末端截面 $L=1$ 上，唯一可能增长分支为 $(1;2)$：
+\[
+q'=\frac{9q+1}{8},\quad q\equiv7\pmod8,
+\quad q'+1=\frac98(q+1).
+\]
+每连续使用一次，该分支使 $v_2(q+1)$ 减少 $3$，故固定起点连续走此分支的次数至多为 $\lfloor v_2(q+1)/3\rfloor$。这不排除该分支与其他分支交替出现。
+
+对最小反例轨道令 $z_n=u_n+1$，则 $z_{n+1}=\alpha_nz_n+B_n$，且所有 $u_n\ge M$。利用 $B_n<2$，有
+\[
+0<\log_2\left(1+\frac{B_n}{\alpha_nz_n}\right)
+<\delta_M:=\log_2\left(1+\frac2{M-1}\right).
+\]
+因为 $z_N\ge z_0$，对每个 $N\ge1$ 得到
+\begin{equation}\label{eq:nearzero-cn}
+\boxed{\frac1N\sum_{n=0}^{N-1}\log_2\alpha_n\ge-\delta_M.}
+\end{equation}
+若采用 $M\ge2075\cdot2^{60}>2^{71}$，则 $\delta_M<2^{-69}$。这是最小反例每个前缀都必须满足的近零平均斜率条件；它与 Haar 模型的负漂移不构成矛盾，因为一个固定整数的异常轨道不必服从 Haar 独立分支模型。
+
+\section{2-进 Haar、Shannon/Kelly 与任意长增长暂态}
+在奇数 $2$-进整数的归一化 Haar 模型中，完整返回标签满足
+\[
+\mathbb P(L=\ell)=2^{-\ell},\quad \mathbb P(m=r)=2^{-r},\quad
+\mathbb P(K_i=k\mid K_i\ge2)=2^{1-k}.
+\]
+因此 $\mathbb EL=\mathbb Em=2$、$\mathbb EK_i=3$，并有
+\[
+\mathbb E\ln\alpha=\ln(81/256)<0,\qquad \mathbb E\alpha=1.
+\]
+单次增长概率为
+\[
+p_\uparrow=\frac12\sum_{q=2}^\infty\frac{\lfloor q\log_2(3/2)\rfloor}{2^q}
+=0.33870573870573876\ldots<0.339.
+\]
+分数阶矩存在 $t\approx0.473329$ 使 $\mathbb E(\alpha^t)\approx0.7950805<1$。这些结论只针对指定独立 Haar 分支模型。Shannon 信息量、Kelly 增长率和分数阶矩本身不能推出固定整数轨道的逐点收敛。
+
+另有任意长有限增长暂态族
+\[
+u_k=2^{3k+2}-5,
+\qquad F^j(u_k)+5=2^{3(k-j)+2}9^j,\quad0\le j\le k.
+\]
+前 $k$ 次返回严格增长。因此不存在对所有起点都统一有效的固定返回步数，能保证在该长度内下降。该构造是任意长有限暂态，不是无限增长轨道。
+
+\section{3-进根图、Opfer--Meinardus 算子与正 Riesz 目标}
+用坐标 $u=4y-1$。A11 内部坐标变化为 $y=2n\mapsto3n$。规范根为
+\[
+\rho(y)=\frac{2^{v_3(y)}y}{3^{v_3(y)}},\qquad
+\mathcal R_0=\{r\ge1:3\nmid r\}.
+\]
+若 $a=v_2(r)$，其奇数末端为 $q_r=3^ar/2^a$，且 $v_3(q_r)=a$。再沿完整 A01 桥接到下一 A11 起点并取规范根，得到一个确定性根图映射。根图与奇数末端递推共轭，不会降低原问题难度。
+
+正确的系数抽取算子为
+\[
+(\mathcal C_3A)(z)=\sum_{n\ge1}a_{3n}z^n,
+\qquad
+V_{11}[A](z)=\frac{A(z)+A(-z)}2-(\mathcal C_3A)(z^2).
+\]
+不能将 $\mathcal C_3$ 换成简单单位根平均，因为后者不按这里的指标约定提取 $a_{3n}$。第二算子沿 A01 桥接到根图；Opfer--Meinardus 只是重写同一个全局终止问题，不能用局部前驱结构冒充全局连通性。
+
+令 $\eta_r=1$ 表示根 $r$ 永不终止，否则为 $0$。在非终止根上 $\eta_r=\eta_{\mathcal R(r)}$。定义正 Riesz 平均
+\[
+R_\eta(X)=\sum_{r\le X}\eta_r\left(\frac Xr-1\right).
+\]
+若存在一个非终止根 $r_0$，则 $R_\eta(X)\ge X/r_0-1$；故若能证明 $R_\eta(X)=o(X)$，就能排除所有非终止根。其 Mellin 变换（$\Re(s)>1$）为
+\[
+\int_1^\infty R_\eta(x)x^{-s-1}\,dx
+=\frac1{s(s-1)}\sum_r\frac{\eta_r}{r^s}.
+\]
+目前尚未证明 $R_\eta(X)=o(X)$。希望建立的正伴随估计
+\[
+P^*w_X\le\theta w_X+\mathrm{boundary}_X,\qquad \theta<1,
+\]
+仍只是研究目标，必须显式控制所有逆分支和边界项，不能以“每点都有前驱”替代全局证明。
+
+确定映射在可数离散状态空间上的有限不变测度只能支撑在周期点上：对正质量单点应用 Poincaré 复发即可。但现有周期排除只覆盖部分高度与长度；无界逃逸轨道的经验测度又可能不紧，弱极限为零，故该观察目前不能推出矛盾。
+
+\section{Tao 的密度约束与它不能推出的结论}
+Tao 2022 的首次过界定理与周期点稀疏估计给出强的对数密度控制。若假设存在最小非收敛整数 $M$，任何非收敛轨道都不可能进入小于 $M$ 的整数，故非收敛起点的奇数调和和具有形如
+\[
+\sum_{\substack{n\le X,\ n\rm odd\\n\rm nonconvergent}}
+\frac1n\ll\frac{\log X}{(\log M)^{c_T}}
+\]
+的上界，其中 $c_T>0$ 继承自 Tao 定理。利用根端点坐标 $q_r=3^ar/2^a$ 并按 $a=v_2(r)$ 截断，可导出
+\[
+\sum_{r\le X}\frac{\eta_r}{r}
+\ll\frac{\log X+\log\log M}{(\log M)^{\delta_T}},
+\qquad \delta_T=c_T\frac{\log2}{\log3}>0.
+\]
+因此 $R_\eta(X)$ 至多为 $X$ 乘上上述对数因子。这对固定假想 $M$ 并非 $o(X)$，与一个孤立异常根完全相容。Tao 的“几乎所有”结论不能排除一个固定零密度异常轨道。
+
+Tao 的周期点稀疏估计还给出周期长度的条件性上界
+\[
+p\ll H_{\rm cyc}M^{-\kappa}\log M,
+\]
+其中 $H_{\rm cyc}$ 为周期中最大奇数状态，$\kappa>0$ 继承自外部定理。这是长度上界而不是周期不存在证明；应与前述精确整除与高度带障碍结合使用。
+
+\section{证明状态总表与剩余缺口}
+当前结果必须分为以下几类：
+\begin{enumerate}
+\item \textbf{无条件确定性恒等式与周期层排除：} A31 高三进端点赋值层排除定理（$a_*\ge31$ 时不存在非平凡周期）； A11/A01 等价化约；连续段长度、末端 $E$ 与局部峰值 $P$ 公式；端点尾有限计数；完整返回仿射式；$1/2\le B_\sigma<2$；整数化返回式；多步复合及 $C_N<4((3/2)^\Lambda-1)$；单块方向判据；周期前缀障碍。
+\item \textbf{条件性确定性结果：} 最小反例逆像屏障；低高度十二符号约化；高度带周期块数障碍；Tao 结果向最小非收敛集合的翻译。
+\item \textbf{精确有限计算：} 低高度 $p\le8$ 枚举；$Q\le150,000,000$ 对数间隙扫描；高度层 $R=0,\ldots,154$ 的精确常数；此前 $a_*=6$ 特殊子情形和单块候选枚举。代码尚未经过 Lean 内核核验。
+\item \textbf{随机模型结论：} Haar 分支概率、$\ln(81/256)$、$p_\uparrow$、分数阶矩、Shannon/Kelly 解释、$3$-进随机仿射平稳模型与固定模数转移。
+\item \textbf{未解决目标：} 排除任意长周期；证明 $R_\eta=o(X)$ 或等价的逆树统一估计；排除无界非周期轨道；建立概率模型到每个固定整数轨道的确定性输运。
+\end{enumerate}
+A31 定理排除 $a_*\ge31$ 的全部非平凡周期，但不排除剩余层 $a_*\le30$。在独立 A01Cap30 前提下可推出局部极小值数量下界 $M\ge2,773,529,095$，但这不是周期不存在性结论。最终逐点命题仍为
+\[
+\forall u\in\A,\qquad F\text{-轨道终止，或存在 }k\ge1\text{ 使 }F^k(u)<u.
+\]
+该命题尚未证明，故本文没有证明考拉兹猜想。特别是高度带结果排除的是有限范围周期长度，不是所有周期；Tao 的密度结果也不能排除单条稀疏异常轨道。
+
+
+\section{结论与研究意义的边界}
+本文把若干层次的结果分别列明：除局部恒等式、端点尾计数和 A11 返回仿射式外，A31 定理排除了所有满足 $a_*\ge31$ 的非平凡周期；该定理不限制每个单步 A01 的二进赋值。独立 A01Cap30 前提可给出局部极小值数量下界，但剩余层 $a_*\le30$ 仍待排除。末尾连续 $1$ 数量决定初始 A11 连续段长度，是精确的局部恒等式；端点尾概率有精确有限计数式，并在给定范围内呈现带对数周期项的幂次尾；A11 返回映射有精确仿射分支表示及 $0<B_\sigma<2$ 的有效统一界；$\log_2(27/32)$ 与 $\ln(81/256)$ 分别属于不同的替代映射和 Haar 分支模型，均不是确定性轨道下降定理。$3$-进随机仿射系统的收缩与偏移原子分析为研究提供了一个明确的模型对象，但从该模型转回每条整数轨道的输运步骤仍未建立。
+
+因此，本文的合理定位是带有可复算公式的探索性研究札记，而不是完整证明，也不能仅凭局部公式宣称已解决考拉兹猜想。相关末尾连续 1 分块和坐标化已有先行预印本\cite{Campbell2025,Williams2026}；要形成有说服力的独立研究成果，还需进一步完成逐项新颖性比对，说明端点尾渐近与偏移傅里叶障碍相对既有工作的增量，并最终证明输运定理或统一的确定性下降不等式。在此之前，考拉兹猜想仍然开放。
+
+\section*{作者与 AI 工具使用声明}
+作者：Steven Selectist Albert。AI 辅助模型：GPT-6。本文在研究讨论、写作整理、公式复核建议及程序核查辅助过程中使用了 GPT-6。该模型不是独立作者或同行评审者；所有数学结论、引用、推导和最终稿均须由作者及评审者独立核验。本文明确不声称证明考拉兹猜想。
+
+\begingroup\small\setlength{\itemsep}{0pt}\begin{thebibliography}{99}
+\bibitem{Lagarias1985} J. C. Lagarias, The $3x+1$ problem and its generalizations, \emph{Amer. Math. Monthly} 92 (1985), no. 1, 3--23.
+\bibitem{Lagarias2010} J. C. Lagarias (ed.), \emph{The Ultimate Challenge: The $3x+1$ Problem}, American Mathematical Society, Providence, RI, 2010.
+\bibitem{Terras1976} R. Terras, A stopping time problem on the positive integers, \emph{Acta Arith.} 30 (1976), 241--252.
+\bibitem{Everett1977} C. J. Everett, Iteration of the number-theoretic function $f(2n)=n$, $f(2n+1)=3n+2$, \emph{Adv. Math.} 25 (1977), 42--45.
+\bibitem{Crandall1978} R. E. Crandall, On the ``3x+1'' problem, \emph{Math. Comp.} 32 (1978), no. 144, 1281--1292.
+\bibitem{LagariasWeiss1992} J. C. Lagarias and A. Weiss, The $3x+1$ problem: two stochastic models, \emph{Ann. Appl. Probab.} 2 (1992), no. 1, 229--261.
+\bibitem{Korec1994} I. Korec, A density estimate for the $3x+1$ problem, \emph{Math. Slovaca} 44 (1994), no. 1, 85--89.
+\bibitem{Eliahou1993} S. Eliahou, The $3x+1$ problem: new lower bounds on nontrivial cycle lengths, \emph{Discrete Math.} 118 (1993), 45--56.
+\bibitem{KrasikovLagarias2003} I. Krasikov and J. C. Lagarias, Bounds for the $3x+1$ problem using difference inequalities, \emph{Acta Arith.} 109 (2003), 237--258.
+\bibitem{Simons2005} J. L. Simons, On the nonexistence of 2-cycles for the $3n+1$ problem, \emph{Math. Comp.} 74 (2005), 1565--1572.
+\bibitem{SimonsWeger2005} J. L. Simons and B. M. M. de Weger, Theoretical and computational bounds for $m$-cycles of the $3n+1$ problem, \emph{Acta Arith.} 117 (2005), 51--70.
+\bibitem{Hercher2023} C. Hercher, There are no Collatz $m$-cycles with $m\le91$, \emph{J. Integer Sequences} 26 (2023), Article 23.3.5.
+\bibitem{HercherCorrigendum2026} C. Hercher, Corrigendum to ``There are no Collatz $m$-cycles with $m\le91$'', posted June 14, 2026, \url{https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/corrigendum.pdf}.
+\bibitem{Tao2022} T. Tao, Almost all orbits of the Collatz map attain almost bounded values, \emph{Forum Math. Pi} 10 (2022), e12, \href{https://doi.org/10.1017/fmp.2022.8}{doi:10.1017/fmp.2022.8}; arXiv:1909.03562.
+\bibitem{Campbell2025} S. R. Campbell, \emph{Mersenne Block Dynamics: A Framework for the Collatz Conjecture}, preprint, 18 December 2025, DOI: \href{https://doi.org/10.5281/zenodo.17971540}{10.5281/zenodo.17971540}.
+\bibitem{Williams2026} J. Williams, \emph{A Coordinate System for Collatz Dynamics}, arXiv:2607.01718, 2 July 2026, \url{https://arxiv.org/abs/2607.01718}.
+\bibitem{BarinaProject} D. Barina, \emph{Convergence verification of the Collatz problem}, project page, accessed 28 October 2026, \url{https://pcbarina.fit.vut.cz/}.
+\bibitem{Barina2025} D. Barina, Improved verification limit for the convergence of the Collatz conjecture, \emph{J. Supercomput.} 81 (2025), article 810, \href{https://doi.org/10.1007/s11227-025-07337-0}{doi:10.1007/s11227-025-07337-0}.
+\bibitem{Luo2026} Y. D. Luo, A. Kolpakov, and H. al-Jammas, \emph{Ternary Residue Mixing and Natural Density Descent for the Collatz Map}, SSRN preprint 7434138, posted 15 September 2026, \url{https://doi.org/10.2139/ssrn.7434138}.
+\bibitem{Shaik2026} I. A. Shaik, \emph{Positive Density of Collatz Convergence at Every Rate above $3/\log(4/3)$}, SSRN preprint 7497758, posted 23 September 2026, \url{https://doi.org/10.2139/ssrn.7497758}.
+\bibitem{ShaikTransport2026} I. A. Shaik, \emph{Quantitative Endpoint Transport for the Collatz Map with a Natural-Density Descent Application}, SSRN preprint 7341398, revised 7 September 2026, \url{https://doi.org/10.2139/ssrn.7341398}.
+\bibitem{ShaikPoly2026} I. A. Shaik, \emph{Polylogarithmic Descent for Almost All Collatz Orbits in Natural Density}, SSRN preprint 7290240, version 4.0.2, revised 4 October 2026, \url{https://doi.org/10.2139/ssrn.7290240}.
+\end{thebibliography}\endgroup
+\end{document}

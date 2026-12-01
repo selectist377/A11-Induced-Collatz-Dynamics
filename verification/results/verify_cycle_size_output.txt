@@ -1,0 +1,5 @@
+K >= 137,500,000,000
+log2(3/2) > 46797/80000
+L >= 80,432,343,751
+M >= 2,773,529,095
+Exact integer checks passed; cycle-size theorem remains conditional on A01Cap30.

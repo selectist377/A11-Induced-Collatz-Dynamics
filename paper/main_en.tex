@@ -1,0 +1,1443 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A11-Induced Collatz Dynamics: Exact Return Arithmetic, the A31 Stratum Exclusion, and Conditional Cycle-Size Constraints},pdfauthor={Steven Selectist Albert},pdfsubject={A11 return dynamics, cycle constraints, 2-adic and 3-adic methods, Collatz conjecture}}
+\usepackage{microtype}
+\numberwithin{equation}{section}
+\renewcommand{\abstractname}{Abstract}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Syr}{\mathsf S}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Aone}{\mathcal A_{01}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\vtwo}{v_2}
+\title{A11-Induced Collatz Dynamics:\\Exact Return Arithmetic, the A31 Stratum Exclusion, and Conditional Cycle-Size Constraints}
+\author{Steven Selectist Albert}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Mathematics Subject Classification (2020):} 11B83, 37A50, 37P99\par
+\noindent\textbf{Keywords:} Collatz conjecture, Syracuse map, induced map, binary suffixes, stopping time, first-passage transport\par\medskip
+\begin{abstract}
+We consolidate an A11-centered study of the accelerated Syracuse map, where A11 denotes the odd integers congruent to $3$ modulo $4$. The initial consecutive A11 run is determined exactly by the binary suffix; its endpoint has an exact envelope and a logarithmically periodic tail. Compressing that run together with the complete A01 bridge gives an induced first-return map with an exact affine branch formula, an integer offset identity, the bound $1/2\le B_\sigma<2$, and a pointwise criterion for the sign of a single return. We retain the positive accumulated offset in multi-return compositions and derive exact branch cylinders, cycle-closure divisibility conditions, and a maximal-point prefix obstruction. Under a least-counterexample hypothesis we obtain a twelve-symbol low-height reduction, a restricted cycle-counting bound, and a height-band theorem excluding specified finite ranges of cycle lengths. We also include the A31 exclusion proved in the preceding Eliahou-candidate analysis. Here $a_*:=\min_i v_3(q_i)$ is the minimum 3-adic valuation of the odd endpoint parameters in the complete-return cycle coding. The theorem excludes every nontrivial cycle with $a_*\ge31$. This statement is distinct from, and does not imply, a bound $v_2(3n+1)\le30$ on each individual A01 branch. The A31 proof uses the first remaining Eliahou candidate $(b,c)=(689,2422)$, a certified 96-bit rational interval for $\log_2 3$, and a direct lower/upper bound contradiction. The general cycle problem remains open: cycles with $a_*\le30$ are not excluded by A31. Under a separately stated local A01 exponent cap, we also derive a conditional lower bound of $2,773,529,095$ for the number of local minima; this count bound is not inferred from the 3-adic A31 invariant. The paper also organizes the root-graph/Riesz approach, a fixed-modulus $3$-adic natural-density transfer theorem, a paired-swap anti-concentration estimate, and a $2$-adic Haar branch model. The probabilistic statements concern specified models and do not prove pointwise descent for every integer orbit. The Collatz conjecture remains open in this framework.
+\end{abstract}
+
+\section{Introduction: what is being compressed?}
+The Collatz map is
+\[
+ C(n)=\begin{cases}3n+1,&n\text{ odd},\\ n/2,&n\text{ even}.\end{cases}
+\]
+Its conjectured convergence to $1\to4\to2\to1$ remains open; Lagarias's survey and later collection provide broad accounts of the problem and its variants \cite{Lagarias1985,Lagarias2010}. Classical work has studied stopping times and the distribution of descent, beginning with work such as Terras, Everett, and Crandall \cite{Terras1976,Everett1977,Crandall1978}. Other lines of work concern stochastic models, density estimates, cycle restrictions, and computational verification \cite{LagariasWeiss1992,Korec1994,Eliahou1993,KrasikovLagarias2003,Simons2005,SimonsWeger2005,Barina2021,Barina2025,Hercher2023,HercherCorrigendum2026}. Bernstein and Lagarias's conjugacy viewpoint and automated rewriting approaches offer different ways to encode the dynamics \cite{BernsteinLagarias1996,Yolcu2023}. Related recent preprints study trailing-one blocks through a Mersenne-block decomposition and the coordinates $n=\lambda 2^a3^b-1$; these are relevant prior formulations, so novelty of the present organization is not claimed without a fuller comparison \cite{Campbell2025,Williams2026}.
+
+Our aim is narrower. We separate a deterministic local calculation from the probabilistic questions that it suggests. The central deterministic observation is that the number of consecutive A11 states is read directly from the number of trailing binary ones. The resulting run can be counted exactly. We then ask what changes when one follows the orbit beyond the run and includes its A01 descent before returning to A11.
+
+Tao's theorem is a guide to the probabilistic part, but not a template that can be transferred without proof. Tao proves that for every $f(N)\to\infty$, the orbit minimum is below $f(N)$ for logarithmically almost every initial value. A key ingredient is a first-passage stabilization/transport statement, supported by fine-scale information about Syracuse random variables on finite $3$-adic groups \cite{Tao2022}. We will formulate an analogous A11 question while keeping the deterministic and model-based statements distinct.
+
+\section{A01 and A11: definitions and the basic descent lemma}
+For an odd positive integer $n$, define its $2$-adic valuation and the odd-only accelerated map by
+\[
+ a(n):=\vtwo(3n+1),\qquad \Syr(n):=\frac{3n+1}{2^{a(n)}}.
+\]
+Every even step of the original Collatz orbit is removed by this map. For odd $n$, the value of $a(n)$ is $1$ exactly when $n\equiv3\pmod4$; it is at least $2$ exactly when $n\equiv1\pmod4$.
+
+\begin{definition}[A11 and A01]
+Set
+\[
+ \A:=\{u\ge3:u\equiv3\pmod4\},\qquad
+ \Aone:=\{x\ge1:x\equiv1\pmod4\}.
+\]
+We call elements of $\A$ A11 states and elements of $\Aone$ A01 states, referring to their last two binary digits. A11 means that the last two bits are $11$; it does not mean that the binary expansion ends in exactly two ones. Thus $7=(111)_2$ is an A11 state, and so are all integers ending in $111$, $1111$, and longer strings of ones. We will distinguish exact suffix length from suffix containment below.
+\end{definition}
+
+\begin{lemma}[A01 descent]\label{lem:A01-descent}
+If $x\in\Aone$ and $x>1$, then $\Syr(x)<x$.
+\end{lemma}
+\begin{proof}
+Since $a(x)\ge2$,
+\[
+ \Syr(x)\le \frac{3x+1}{4}<x
+\]
+for $x>1$.
+\end{proof}
+
+The lemma is elementary but important for the induced system: after an A11 run, an orbit cannot remain forever among A01 states while staying above $1$. It either returns to A11 or reaches $1$. This is a statement about the accelerated odd map, not a claim that the A11 value itself decreases.
+
+
+\begin{theorem}[The full Collatz conjecture is equivalent to convergence from A11]
+\label{thm:A11-equivalence}
+The following statements are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every positive integer under the original Collatz map eventually reaches the cycle $1\to4\to2\to1$.
+\item Every $u\in\A$ has an iterate $\Syr^t(u)=1$ for some integer $t\ge0$.
+\end{enumerate}
+Equivalently, in the odd-only accelerated system, it is enough to prove convergence for initial values congruent to $3\pmod4$; no separate convergence theorem for initial values congruent to $1\pmod4$ is needed.
+\end{theorem}
+\begin{proof}
+(i) implies (ii) immediately, because $\Syr$ is obtained from the original Collatz map by deleting the even steps.
+
+For the converse, assume (ii) and take any positive integer $n$. Repeatedly divide $n$ by $2$ until an odd integer $x$ is reached; this takes finitely many steps and does not change whether the original orbit eventually reaches $1$. If $x=1$ or $x\in\A$, convergence follows at once. Otherwise $x\in\Aone$ and $x>1$. By Lemma~\ref{lem:A01-descent}, every accelerated step taken from an A01 state greater than $1$ strictly decreases the positive integer. Hence the orbit cannot remain in A01 forever: after finitely many such steps it either reaches $1$ or enters $\A$. In the latter case, assumption (ii) applies to that A11 state, so the orbit reaches $1$ as well. Thus every positive integer reaches the usual Collatz cycle.
+\end{proof}
+
+\begin{remark}[Why A11 is the only unresolved starting class]
+Every positive odd integer belongs to exactly one of $\{1\}$, $\A$, or $\Aone\setminus\{1\}$, because every odd integer is congruent to either $1$ or $3$ modulo $4$. An initial value in $\Aone\setminus\{1\}$ strictly decreases at each accelerated step for as long as it stays in that class. Since it is a positive integer, that decreasing phase must end after finitely many steps: either it reaches $1$, or it lands in $\A$. For example, $\Syr(5)=1$, whereas $\Syr(9)=7\in\A$. Thus A01 is not a separate long-term obstruction; all unresolved behavior must eventually pass through A11.
+
+The equivalence is exact, but it is a reduction of the domain, not a proof of convergence. A11 states need not decrease at each step; indeed, the initial A11 run can increase. The unresolved task is to prove that every A11-started orbit eventually reaches $1$. The suffix formulas, run-endpoint counts, affine return identity, and Haar-model drift developed below do not by themselves establish that pointwise statement. They describe the A11 dynamics and suggest ways to attack it, while the deterministic-to-probabilistic transport gap remains open.
+\end{remark}
+
+\section{Exact binary suffix classification}
+Write $\operatorname{tr}(u)$ for the number of consecutive $1$ bits at the right end of the binary expansion of an odd integer $u$. Since $u+1$ ends in exactly $\operatorname{tr}(u)$ zero bits,
+\[
+ \operatorname{tr}(u)=\vtwo(u+1).
+\]
+For each integer $r\ge2$, define the exact suffix class
+\[
+ \mathcal B_r:=\{u\ge3:\operatorname{tr}(u)=r\}
+ =\{u:u+1=2^r q,\ q\text{ odd and positive}\}.
+\]
+Also write $\mathcal B_{\ge r}:=\{u:\operatorname{tr}(u)\ge r\}$. Then
+\[
+ \A=\bigcup_{r\ge2}\mathcal B_r,
+ \qquad \mathcal B_{r+1}\subset\mathcal B_{\ge r+1}\subset\A.
+\]
+The exact class $\mathcal B_r$ consists of binary strings ending in precisely $r$ ones, hence of the form $\cdots 0\underbrace{11\cdots1}_{r\text{ ones}}$. By contrast, A11 is the union of all these exact classes.
+
+\begin{lemma}[Run length from the suffix]\label{lem:run-length}
+For every $u\in\A$, the number $L(u)$ of consecutive A11 states beginning at $u$ is
+\[
+ \boxed{L(u)=\vtwo(u+1)-1=\operatorname{tr}(u)-1.}
+\]
+\end{lemma}
+\begin{proof}
+For any A11 state $x$, one has $a(x)=1$, and therefore
+\[
+ \Syr(x)+1=\frac32(x+1).
+\]
+Iterating while the orbit remains in A11 gives
+\[
+ \Syr^j(u)+1=\left(\frac32\right)^j(u+1).
+\]
+If $r=\vtwo(u+1)$, then for $0\le j<r-1$ the right side is an integer divisible by $4$, so $\Syr^j(u)\equiv3\pmod4$. At $j=r-1$, the right side has exactly one factor $2$, so the resulting odd state is congruent to $1$ modulo $4$. Thus there are exactly $r-1$ A11 states.
+\end{proof}
+
+\begin{corollary}[The A111, A1111, and longer cases]\label{cor:suffix-cases}
+For $r\ge2$, every $u\in\mathcal B_r$ has exactly $L=r-1$ consecutive A11 states. In particular, exact suffixes A11, A111, A1111, A11111 have run lengths $1,2,3,4$, respectively. For the class with at least $r$ trailing ones, the run length is at least $r-1$.
+\end{corollary}
+\begin{proof}
+This is immediate from Lemma~\ref{lem:run-length} and the definitions of exact and lower-bounded suffix classes.
+\end{proof}
+
+There is no separate new dynamical phenomenon at each suffix length: the exact suffixes form a nested hierarchy indexed by the single integer $r$. The formulas below make that hierarchy quantitative. This is also the appropriate way to generalize statements for A111 and A1111 to arbitrary $r$, rather than prove each small pattern independently.
+
+\section{The run endpoint}
+\begin{lemma}[Exact parameterization]\label{lem:endpoint-param}
+Let $u\in\A$ and put $j=L(u)-1\ge0$. Then there is a unique positive odd integer $q$ such that
+\[
+ \boxed{u=2^{j+2}q-1.}
+\]
+The last state of the initial A11 run, denoted $E(u)$, is
+\[
+ \boxed{E(u)=4\cdot3^j q-1,\qquad E(u)+1=\left(\frac32\right)^j(u+1).}
+\]
+Equivalently, for an exact binary suffix of length $r=j+2$,
+\[
+ u=2^r q-1,\qquad E(u)=4\cdot3^{r-2}q-1.
+\]
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:run-length} gives $v_2(u+1)=j+2$, so $u+1=2^{j+2}q$ with $q$ odd. The recurrence $\Syr(x)+1=\frac32(x+1)$ holds at each of the first $j$ A11 transitions. Applying it $j$ times yields the run-endpoint identity.
+\end{proof}
+
+\begin{remark}[Run endpoint is not the full orbit maximum]
+The quantity $E(u)$ is the last state in the initial consecutive A11 run; it is not necessarily the maximum value attained by the full orbit. For example, $27\mapsto41$ under $\Syr$, where $27$ is the sole state in the initial A11 run and $41$ is the following A01 state. Thus $E(27)=27<41$. The tail theorem below concerns $E(U_X)$, not the maximum over the entire Collatz trajectory.
+\end{remark}
+
+\begin{theorem}[Longest run and largest run endpoint]\label{thm:maxendpoint}
+For $X\ge3$, let $E_{\max}(X)=\max\{E(u):u\in\A,\ u\le X\}$. Then
+\[
+ L_{\max}(X)=\lfloor\log_2(X+1)\rfloor-1,
+ \qquad E_{\max}(X)=\Theta(X^{\log_2 3}).
+\]
+\end{theorem}
+\begin{proof}
+The condition $L(u)\ge k$ is equivalent to $2^{k+1}\mid u+1$. The smallest A11 integer with this property is $2^{k+1}-1$, giving the exact formula for $L_{\max}$. For the upper bound, Lemma~\ref{lem:endpoint-param} gives
+\[
+ E(u)+1\le (X+1)\left(\frac32\right)^{L_{\max}(X)-1}
+ \ll X^{1+\log_2(3/2)}=X^{\log_2 3}.
+\]
+For a matching lower bound, take $r=\lfloor\log_2(X+1)\rfloor$ and $u=2^r-1\le X$. For $r\ge2$, its run endpoint satisfies $E(u)+1=4\cdot3^{r-2}\asymp X^{\log_2 3}$. This proves the claim.
+\end{proof}
+
+\section{Finite counts and the length law}
+Let $U_X$ be uniformly distributed on $\A\cap[1,X]$. The sample size is
+\[
+ D_X=\#(\A\cap[1,X])=\left\lfloor\frac{X+1}{4}\right\rfloor.
+\]
+\begin{proposition}[Exact count for long suffixes]\label{prop:length-tail}
+For each integer $m\ge1$,
+\[
+ \boxed{\mathbb P(L(U_X)\ge m)
+ =\frac{\lfloor(X+1)/2^{m+1}\rfloor}{\lfloor(X+1)/4\rfloor}.}
+\]
+Consequently, for fixed $m$ as $X\to\infty$,
+\[
+ \mathbb P(L(U_X)\ge m)\to2^{1-m},\qquad
+ \mathbb P(L(U_X)=m)\to2^{-m}.
+\]
+\end{proposition}
+\begin{proof}
+The condition $L(u)\ge m$ is equivalent to $2^{m+1}\mid u+1$. Such $u$ are exactly $u=2^{m+1}q-1$ with $q$ a positive integer, and their number up to $X$ is $\lfloor(X+1)/2^{m+1}\rfloor$. Divide by $D_X$ for the first formula. The tail limit follows from $D_X\sim X/4$. Subtracting the limits for $L\ge m$ and $L\ge m+1$ gives $2^{-m}$.
+\end{proof}
+
+For exact suffixes the same count gives
+\[
+ \#(\mathcal B_r\cap[1,X])
+ =\#\{q\in\mathbb N:q\le (X+1)/2^r,\ q\text{ odd}\}
+ =\left\lfloor\frac{\lfloor(X+1)/2^r\rfloor+1}{2}\right\rfloor.
+\]
+It is useful to distinguish the nested suffix event from the exact suffix class. Define
+\[
+ \mathcal A_{1^r}:=\{u\in\mathcal A:v_2(u+1)\ge r\},\qquad
+ \mathcal E_r:=\{u\in\mathcal A:v_2(u+1)=r\},\quad r\ge2.
+\]
+Then the finite-window probabilities are exactly
+\begin{align*}
+ \mathbb P(U_X\in\mathcal A_{1^r})
+ &=\frac{\lfloor(X+1)/2^r\rfloor}{D_X},\\
+ \mathbb P(U_X\in\mathcal E_r)
+ &=\frac{\left\lfloor\bigl(\lfloor(X+1)/2^r\rfloor+1\bigr)/2\right\rfloor}{D_X}.
+\end{align*}
+Consequently, as $X\to\infty$ with fixed $r$,
+\[
+ \mathbb P(U_X\in\mathcal A_{1^r})\to2^{2-r},\qquad
+ \mathbb P(U_X\in\mathcal E_r)\to2^{1-r}.
+\]
+Since $L(u)=v_2(u+1)-1$, this also gives the exact probability mass function
+\[
+ \boxed{\mathbb P(L(U_X)=\ell)
+ =\frac{\left\lfloor\bigl(\lfloor(X+1)/2^{\ell+1}\rfloor+1\bigr)/2\right\rfloor}{D_X},\quad \ell\ge1,}
+\]
+whose fixed-$\ell$ limit is $2^{-\ell}$. The nested event $\mathcal A_{1^r}$ and exact class $\mathcal E_r$ are not interchangeable: the former contains all longer suffixes. These laws come from congruence counts, not an independence assumption about successive states of a deterministic trajectory.
+
+\section{The exact endpoint-tail probability function}
+For a real threshold $H\ge1$, define the number of initial A11 values whose initial run endpoint reaches $H$ by
+\[
+ N_X(H):=\#\{u\in\mathcal A:u\le X,\ E(u)\ge H\},
+ \qquad T_X(H):=\mathbb P(E(U_X)\ge H)=\frac{N_X(H)}{D_X}.
+\]
+This is the finite-$X$ probability function, before taking any asymptotic limit. From the endpoint parametrization, write
+\[
+ Q_j(X):=\left\lfloor\frac{X+1}{2^{j+2}}\right\rfloor,
+\]
+and let $R_j(H)$ be the smallest positive odd integer not smaller than
+$(H+1)/(4\cdot3^j)$. At level $j=L(u)-1$, the admissible parameters are the positive odd integers $q$ satisfying
+\[
+ R_j(H)\le q\le Q_j(X).
+\]
+Hence the exact count and tail probability are
+\[
+ \boxed{N_X(H)=\sum_{j=0}^{\lfloor\log_2(X+1)\rfloor-2}
+ \max\!\left\{0,\left\lfloor\frac{Q_j(X)-R_j(H)}{2}\right\rfloor+1\right\},}
+ \qquad
+ \boxed{T_X(H)=\frac{N_X(H)}{\lfloor(X+1)/4\rfloor}.}
+\]
+Equivalently, the distribution function with a strict inequality is
+\[
+ \mathbb P(E(U_X)<H)=1-T_X(H).
+\]
+Different parameter pairs $(j,q)$ can yield the same endpoint: for example, $(j,q)=(0,3)$ and $(1,1)$ both give $E=11$. Thus one must count multiplicities rather than treat the endpoint map as injective. The exact point-mass function is
+\[
+ \mathbb P(E(U_X)=e)=\frac{M_X(e)}{D_X},
+\]
+where
+\[
+ M_X(e):=\#\left\{j\ge0:\ q_j:=\frac{e+1}{4\cdot3^j}\text{ is a positive odd integer},\quad 2^{j+2}q_j\le X+1\right\}.
+\]
+If the set is empty, the probability is $0$. The survival function above is consistent with these point masses because $N_X(H)=\sum_{e\ge H}M_X(e)$, with the sum over integer endpoints. These exact formulas are the source for the asymptotic tail below; the asymptotic formula does not replace them.
+
+\section{A power-law tail for the run endpoint}
+The largest run endpoint in Theorem~\ref{thm:maxendpoint} is attained by exceptional long suffixes. We next quantify how rare large run-endpoint values are among uniformly sampled A11 initial values. The word endpoint is intentional: this statistic is not the maximum of the full Collatz trajectory. For $1<\beta<\log_2 3$, set
+\[
+ \gamma:=\frac{\beta-1}{\log_2(3/2)}\in(0,1),\qquad
+ T_X(\beta):=\mathbb P(E(U_X)\ge X^\beta)=T_X(H)\big|_{H=X^\beta}.
+\]
+
+\begin{theorem}[Run-endpoint tail with logarithmic periodicity]\label{thm:endpoint-tail}
+For fixed $1<\beta<\log_2 3$,
+\[
+ \boxed{T_X(\beta)=X^{-\gamma}\left(\Phi(\{\gamma\log_2X\})+o(1)\right),}
+\]
+where $\{t\}$ denotes fractional part and the period-one function is defined on $0\le r<1$ by
+\[
+ \Phi(r)=2^{r-1}-\frac{3^r}{4}.
+\]
+In particular, $T_X(\beta)=\Theta(X^{-\gamma})$. Moreover, the normalized quantity $X^\gamma T_X(\beta)$ has no single limit as $X\to\infty$.
+\end{theorem}
+\begin{proof}[Proof sketch with the counting error made explicit]
+By Lemma~\ref{lem:endpoint-param}, the relevant pairs $(j,q)$ have $q$ positive odd and
+\[
+ q\le\frac{X+1}{2^{j+2}},\qquad q\ge\frac{X^\beta+1}{4\cdot3^j}.
+\]
+Let $s=\log_{3/2}(X^{\beta-1})=\gamma\log_2X$, $j_0=\lfloor s\rfloor+1$, and $r=\{s\}$. For layers $j\ge j_0$ where the lower endpoint is at least $1$, replacing the odd count by half the interval length incurs $O(1)$ error per layer. There are $O(\log X)$ relevant layers. The layers where the lower endpoint has already fallen below $1$ contribute $O(X^{1-\beta/\log_2 3})$ to the numerator; after division by $D_X\asymp X$, this is $o(X^{-\gamma})$ because $\beta<\log_2 3$. Similarly, the accumulated rounding error is $O(\log X/X)=o(X^{-\gamma})$.
+
+Write $J_X=\lfloor\log_2(X+1)\rfloor-2$ for the last possibly nonempty layer. Replacing $X+1$ by $X$ and $X^\beta+1$ by $X^\beta$ changes the summed main expression by $O(1)$; replacing each odd count by half the interval length contributes $O(\log X)$ over the nonempty layers. At most a bounded number of layers lie within the $O(1/X)$ relative perturbation of the crossing index caused by the added $+1$ terms, and their total contribution is also $O(1)$. The layers with lower endpoint below $1$ and the artificial tail introduced by extending the geometric sum beyond $J_X$ together contribute $O(X^{1-\beta/\log_2 3}+1)$ to the numerator. The exponent comparison can be written exactly as
+\[
+ \frac{\beta}{\log_2 3}-\gamma
+ =\frac{\log_2 3-\beta}{\log_2 3\,\log_2(3/2)}>0,
+\]
+so
+\[
+ \frac{X^{1-\beta/\log_2 3}}{X^{1-\gamma}}
+ =X^{\gamma-\beta/\log_2 3}\longrightarrow0.
+\]
+Thus the low-threshold layers and the artificial geometric tail contribute $o(X^{1-\gamma})$ to the numerator. The accumulated rounding error $O(\log X)$ is also $o(X^{1-\gamma})$.
+
+The main term of the numerator is therefore
+\[
+ \sum_{j\ge j_0}\left(\frac{X}{2^{j+3}}-\frac{X^\beta}{8\cdot3^j}\right)
+ =X2^{-j_0-2}-\frac{3X^\beta}{16\cdot3^{j_0}},
+\]
+up to $o(X^{1-\gamma})$. Since $j_0=s+1-r$, $2^{-s}=X^{-\gamma}$ and $X^{\beta-1}=(3/2)^s$, division by $D_X=X/4+O(1)$ yields
+\[
+ X^{-\gamma}\left(2^{r-1}-\frac{3^r}{4}\right)+o(X^{-\gamma}).
+\]
+The function $\Phi$ is positive, continuous under period-one extension, and nonconstant: $\Phi(0)=1/4$ while $\Phi(1/2)=2^{-1/2}-\sqrt3/4$. Integer subsequences with phases approaching $0$ (modulo one) and $1/2$ exist, for example by taking integer parts of $2^{(n+r)/\gamma}$; continuity at the period boundary then proves that the normalized quantity has no single limit.
+\end{proof}
+
+The logarithmic oscillation is a consequence of the discrete run length $j$: the dominant layer moves by one when $X^{\beta-1}$ crosses a power of $3/2$. It is not a proof of global convergence or divergence of Collatz trajectories. The distinction between natural-density, logarithmic-density, and trajectory-wise claims is essential in this problem; compare the classical density literature and Tao's stronger logarithmic-density theorem \cite{Korec1994,Tao2022}.
+
+\section{The A11 run-return map}
+The ordinary first-return map on $\A$ would return immediately to intermediate A11 states inside a consecutive A11 run. That is not the induced map used here: our branch formula compresses the whole initial A11 run and the following A01 segment into a single step. For $u\in\A$, let $L(u)$ be the run length defined in Lemma~\ref{lem:run-length}, and set
+\[
+ \tau_*(u):=\inf\{j\ge L(u):\Syr^j(u)\in\A\},\qquad F(u):=\Syr^{\tau_*(u)}(u),
+\]
+provided this set is nonempty. Since $\Syr^{L(u)}(u)$ is the first A01 state after the initial A11 run, this definition skips all intermediate A11 states in that run. If the orbit reaches $1$ before another A11 state appears, leave $F(u)$ undefined. By Lemma~\ref{lem:A01-descent}, it cannot remain forever in A01 above $1$.
+
+Thus every A11-started orbit has two possibilities at each run-return stage: it reaches $1$ before the next A11 run, or a next run-return exists. A nonconvergent orbit starting in A11 would therefore generate an infinite sequence of defined run-returns $u,F(u),F^2(u),\ldots$. Conversely, proving that every such run-return sequence terminates by reaching $1$ would prove convergence from every A11 state, and hence the full conjecture by Theorem~\ref{thm:A11-equivalence}.
+
+For a returning branch, let $L$ be the length of the initial A11 run, let $m$ be the number of A01 states before the next A11 state, and let $K_i\ge2$ be their valuations, with $K_\Sigma=K_1+\cdots+K_m$. Put $b(k)=1-2^{1-k}$. Then direct composition gives the exact affine formula below.
+
+\begin{lemma}[Affine return identity]\label{lem:affine-return}
+For every branch $\sigma=(L;K_1,\ldots,K_m)$ that returns to A11,
+\begin{align*}
+ F(u)+1&=\alpha_\sigma(u+1)+B_\sigma,\\
+ \alpha_\sigma&=\frac{3^{L+m}}{2^{L+K_\Sigma}},\\
+ B_\sigma&=\sum_{i=1}^m b(K_i)\prod_{j=i+1}^m\frac{3}{2^{K_j}},
+ \qquad 0<B_\sigma<2.
+\end{align*}
+\end{lemma}
+\begin{proof}
+For $a(x)=k$,
+\[
+ \Syr(x)+1=\frac{3}{2^k}(x+1)+b(k).
+\]
+Let $x_0=\Syr^L(u)$ be the first A01 state after the initial run. Then $x_0+1=(3/2)^L(u+1)$. Compose the affine recurrence along the $m$ A01 states to obtain the formula. For the sharper bound, write $R_0=0$ and, for each appended valuation $k\ge2$, use
+\[
+ R_{r+1}=b(k)+\frac{3}{2^k}R_r.
+\]
+If $R_r<2$, then
+\[
+ R_{r+1}<1-2^{1-k}+\frac{6}{2^k}=1+2^{2-k}\le2.
+\]
+Since $R_0=0$, induction gives $0<B_\sigma<2$ for every nonempty branch.
+\end{proof}
+
+\begin{remark}[Why the offset cannot be bounded by $\log_2 3$]
+The stronger proposed bound $B_\sigma<\log_2 3$ is false. Take $u=27307$. Its run-return itinerary is
+\[
+27307\;\longmapsto\;40961\;\longmapsto\;30721\;\longmapsto\;23041\;\longmapsto\;17281\;\longmapsto\;12961\;\longmapsto\;9721\;\longmapsto\;7291,
+\]
+where the initial A11 run has length $L=1$, there are $m=6$ intervening A01 states, and $K_1=\cdots=K_6=2$. Hence
+\[
+ B_\sigma=\frac12\sum_{r=0}^{5}\left(\frac34\right)^r
+ =2\left(1-\left(\frac34\right)^6\right)
+ =\frac{3367}{2048}
+ \approx1.64404>\log_2 3\approx1.58496.
+\]
+The uniform estimate $B_\sigma<2$ is therefore a valid sharpening of the original bound $B_\sigma<4$, but it cannot be lowered to $\log_2 3$ for all branches. If the intended $B$ instead refers to the endpoint-growth exponent, that distinct statement is the already-proved bound $E_{\max}(X)=\Theta(X^{\log_2 3})$ in Theorem~\ref{thm:maxendpoint}.
+\end{remark}
+
+\begin{proposition}[One-return comparison]\label{prop:comparison}
+For a defined return branch, $F(u)>u$ if and only if $\alpha_\sigma>1$. If $\alpha_\sigma<1$, then $F(u)\le u$; moreover $\alpha_\sigma\ne1$.
+\end{proposition}
+\begin{proof}
+If $\alpha_\sigma>1$, the affine identity and $B_\sigma>0$ give $F(u)>u$. If $\alpha_\sigma<1$, then
+\[
+ u-F(u)=(1-\alpha_\sigma)(u+1)-B_\sigma>-2.
+\]
+Both $u$ and $F(u)$ are congruent to $3$ modulo $4$, so their difference is a multiple of $4$. Since it is greater than $-2$, it follows that $u-F(u)\ge0$. Finally, an odd numerator $3^{L+m}$ cannot equal the even denominator $2^{L+K_\Sigma}$.
+\end{proof}
+
+\begin{corollary}[Necessary condition for a growing return]\label{cor:growth}
+If $F(u)>u$, then
+\[
+ \frac mL<\frac{\log(3/2)}{\log(4/3)}\approx1.4094.
+\]
+\end{corollary}
+\begin{proof}
+Growth requires $3^{L+m}>2^{L+K_\Sigma}$. Since $K_\Sigma\ge2m$, it follows that $3^{L+m}>2^{L+2m}$. Taking logarithms and rearranging gives the stated inequality.
+\end{proof}
+
+For example, $u=27$ has $F(27)=31>27$: $27\mapsto41\mapsto31$ under $\Syr$. Thus single-run-return descent is false pointwise. The multiplier criterion classifies each branch exactly, but it does not say that every branch contracts.
+
+\section{The one-step surrogate map and its drift}
+Before defining the full run-return map, it is useful to record a shorter map that motivated an earlier drift calculation. Write
+\[
+ u=2^{j+2}q-1,\qquad j\ge0,\quad q\text{ positive odd},\qquad A=3^j q.
+\]
+The last state of the initial A11 run is $E(u)=4A-1$, and the first A01 state after the run is
+\[
+ x=\Syr^{j+1}(u)=6A-1.
+\]
+Applying one more Syracuse step gives the surrogate map
+\[
+ G(u):=\Syr(x)=\frac{9A-1}{2^{V}},\qquad V:=v_2(9A-1)\ge1.
+\]
+This identity is exact. However, $G(u)$ need not belong to A11, so $G$ is not an A11 return map and generally cannot be iterated as a self-map of $\A$.
+
+For a heuristic limiting calculation under uniform sampling of A11 inputs up to $X$, the parameter $j$ has limiting law
+\[
+ \mathbb P(J=j)=2^{-(j+1)},\qquad j\ge0,\qquad \mathbb E J=1.
+\]
+For each fixed $j$, multiplication by the odd number $9\cdot3^j$ permutes odd residue classes modulo powers of $2$. Thus the limiting valuation law is
+\[
+ \mathbb P(V=v)=2^{-v},\qquad v\ge1,\qquad \mathbb E V=2.
+\]
+At fixed $j,V$ and for large $q$, the ratio satisfies
+\[
+ \log_2\frac{G(u)}u
+ =\log_2\frac94+j\log_2\frac32-V+o(1).
+\]
+Taking the formal limiting expectation gives
+\[
+ \boxed{\mathbb E\log_2\frac{G(U_X)}{U_X}\ \leadsto\
+ \log_2\frac94+\log_2\frac32-2
+ =\log_2\frac{27}{32}<0.}
+\]
+The arrow is deliberate: this is the limiting-model calculation associated with the one-step surrogate; using it as a theorem for the full finite-$X$ average would require a uniform-integrability/tail argument. More importantly, even a rigorous negative average for $G$ would not prove descent along the A11 return dynamics. For example, $u=7$ has first post-run A01 state $17$ and $G(7)=13\in\Aone$; the image is not A11. The value $\log_2(27/32)$ therefore cannot replace the drift calculation for the genuine run-return map below.
+
+\section{The Haar branch model and the logarithmic drift}
+Let $\mathbb Z_2^{\mathrm{odd}}$ carry normalized $2$-adic Haar measure. For an odd $2$-adic integer, the valuation $a(n)=v_2(3n+1)$ has law
+\[
+ \mathbb P(a=k)=2^{-k},\qquad k\ge1,
+\]
+and successive Syracuse valuations form an independent sequence under this model. Conditioning the initial state to be A11 fixes its first valuation to $1$. A returning branch is coded by $\sigma=(L;K_1,\ldots,K_m)$: there are $L$ consecutive A11 states, then $m$ A01 states with valuations $K_i\ge2$, followed by the next A11 state. The symbolic pattern has probability
+\[
+ \boxed{p_\sigma=2^{-(L+K_\Sigma)},\qquad K_\Sigma=\sum_{i=1}^mK_i.}
+\]
+Indeed, conditional on the initial A11 state, the pattern consists of $L-1$ further valuations equal to $1$, then the $m$ valuations $K_i$, and then a valuation equal to $1$ marking the next A11 state. Its probability is $2^{-(L-1)}\prod_i2^{-K_i}\cdot2^{-1}=2^{-(L+K_\Sigma)}$. The branch probabilities normalize:
+\[
+ \sum_{L\ge1}2^{-L}\sum_{m\ge1}\left(\sum_{k\ge2}2^{-k}\right)^m
+ =1\cdot\sum_{m\ge1}2^{-m}=1.
+\]
+Consequently,
+\[
+ \mathbb P(L=\ell)=2^{-\ell},\quad \mathbb E L=2;\qquad
+ \mathbb P(m=r)=2^{-r},\quad \mathbb E m=2.
+\]
+Conditionally on an A01 valuation, $\mathbb P(K_i=k)=2^{1-k}$ for $k\ge2$, so $\mathbb E K_i=3$ and $\mathbb E K_\Sigma=\mathbb E(m)\,\mathbb E(K_i)=6$. Since
+\[
+ \log\alpha_\sigma=(L+m)\log3-(L+K_\Sigma)\log2,
+\]
+where unadorned $\log$ denotes the natural logarithm, we obtain
+\[
+ \boxed{\mathbb E\log\alpha_\sigma
+ =4\log3-8\log2=\log\frac{81}{256}<0.}
+\]
+The mean return length in accelerated Syracuse steps is $\mathbb E(L+m)=4$, and hence the mean logarithmic multiplier per accelerated step in this branch model is
+\[
+ \frac{\mathbb E\log\alpha_\sigma}{\mathbb E(L+m)}=\log\frac34.
+\]
+These quantities are different from the surrogate drift $\log_2(27/32)$: they refer to a different map, a different sampling law, and a different logarithm base.
+
+For a fixed returning branch, the exact logarithmic increment also includes the affine offset:
+\[
+ \log\frac{F(u)+1}{u+1}
+ =\log\alpha_\sigma+\log\!\left(1+\frac{B_\sigma}{\alpha_\sigma(u+1)}\right).
+\]
+For a fixed branch the second term tends to zero as $u\to\infty$. One cannot automatically exchange this limit with an unbounded random branch average, nor infer anything about every deterministic orbit: the branch sequence selected by a particular integer is not known to be independent or Haar-distributed after each return.
+
+\section{A Tao-inspired first-passage transport target}
+Tao's theorem is not merely a negative-drift argument. It combines a first-passage stabilization/transport statement with fine-scale estimates for Syracuse random variables on finite $3$-adic groups \cite{Tao2022}. The A11 run-return map suggests a related question, but the corresponding transport statement remains conjectural here.
+
+Fix $\rho>1$. For $y>1$, let $U_y$ be supported on $\A\cap[y,y^\rho]$ with the normalized logarithmic law
+\[
+ \mathbb P(U_y=u)=\frac{u^{-1}}{\displaystyle\sum_{v\in\A\cap[y,y^\rho]}v^{-1}}
+ \quad (u\in\A\cap[y,y^\rho]),
+\]
+whenever this set is nonempty. For a threshold $x>1$ and an initial value $u>x$, define the total random variable $\mathrm{Pass}^{\A}_x(u)$ as follows. If the first run-return iterate $F^k(u)$ that is at most $x$ exists, return that A11 state. Otherwise return a separate cemetery symbol $\dagger$. The latter case includes both a trajectory that reaches $1$ before another A11 return and a hypothetical infinite run-return sequence that remains above $x$ forever. Thus the variable is defined without assuming the Collatz conjecture.
+
+\begin{conjecture}[A11 first-passage transport]
+There exist $\rho>1$ sufficiently close to $1$ and $c>0$ such that, for all sufficiently large $x$ for which the sampling sets are nonempty,
+\[
+ d_{\rm TV}\!\left(\mathcal L(\mathrm{Pass}^{\A}_x(U_{x^\rho})),
+ \mathcal L(\mathrm{Pass}^{\A}_x(U_{x^{\rho^2}}))\right)
+ \ll (\log x)^{-c}.
+\]
+The two laws are viewed on the common state space $(\A\cap[1,x])\cup\{\dagger\}$. This is a research target, not a theorem; its usefulness depends on proving an estimate strong enough to iterate across scales, including control of the mass assigned to $\dagger$.
+\end{conjecture}
+
+A possible route has four steps: use the exact affine return identity to describe branch offsets modulo $3^k$; analyze the random affine system on $\mathbb Z_3$ defined below; prove an appropriate fine-scale mixing or Fourier estimate; and then transfer the model estimate from $2$-adic branch coding to logarithmically distributed integer inputs. The last step is a major unresolved gap.
+
+\section{The 3-adic affine system and the Fourier obstruction}
+In the shifted coordinate $z=u+1$, each returning branch acts by an affine map on $\mathbb Z_3$,
+\[
+ z\longmapsto \phi_\sigma(z)=\alpha_\sigma z+B_\sigma,
+ \qquad p_\sigma=2^{-(L+K_\Sigma)}.
+\]
+Both coefficients belong to $\mathbb Z_3$ because powers of $2$ are units in $\mathbb Z_3$. Moreover,
+\[
+ |\alpha_\sigma|_3=3^{-(L+m)}\le\frac19.
+\]
+Thus every branch map is a strict $3$-adic contraction. The corresponding Markov operator contracts the Wasserstein distance by a factor at most $1/9$, so the independent-branch affine system has a unique stationary probability measure $\mu$ satisfying
+\[
+ \mu=\sum_\sigma p_\sigma(\phi_\sigma)_*\mu.
+\]
+This uniqueness statement concerns the independent branch model only. Identifying $\mu$ with a limiting distribution of the deterministic integer return map would require a separate transport theorem.
+
+The one-return offset distribution is
+\[
+ \nu_B:=\sum_\sigma p_\sigma\,\delta_{B_\sigma}.
+\]
+It has a substantial atom. When $m=1$ and $K_1=2$, one has $B_\sigma=b(2)=1/2$, independent of $L$, and therefore
+\[
+ \nu_B(\{1/2\})\ge\sum_{L\ge1}2^{-(L+2)}=\frac14.
+\]
+For $z\in\mathbb Z_3$, let $[z]_k$ be any integer representative of its residue class modulo $3^k$. For a probability measure $\nu$ on $\mathbb Z_3$, define its Fourier coefficient at a primitive character modulo $3^k$ by
+\[
+ \widehat\nu_k(\xi)=\int_{\mathbb Z_3}
+ \exp\!\left(\frac{2\pi i\xi [z]_k}{3^k}\right)\,d\nu(z),
+ \qquad \xi\in(\mathbb Z/3^k\mathbb Z)^\times.
+\]
+The value is independent of the chosen representative $[z]_k$.
+The $3$-adic Wiener mean-square identity gives
+\[
+ \lim_{k\to\infty}\frac{1}{2\cdot3^{k-1}}
+ \sum_{\substack{\xi\bmod3^k\\3\nmid\xi}}|\widehat\nu_k(\xi)|^2
+ =\sum_{z\in\mathbb Z_3}\nu(\{z\})^2.
+\]
+For completeness, expanding the square expresses the average as a double integral against $\nu\times\nu$ of the normalized sum of primitive characters evaluated at $z-w$. This normalized character sum is $1$ when $z=w$ and tends to $0$ for each fixed $z\ne w$, since $z-w$ has finite $3$-adic valuation. It is uniformly bounded, so dominated convergence gives the displayed identity; the diagonal mass is exactly $\sum_z\nu(\{z\})^2$.
+Consequently,
+\[
+ \liminf_{k\to\infty}\frac{1}{2\cdot3^{k-1}}
+ \sum_{3\nmid\xi}|\widehat{\nu_B}_k(\xi)|^2\ge\frac1{16}.
+\]
+So the primitive Fourier coefficients of $\nu_B$ cannot all decay uniformly to zero. This does not contradict Tao's argument, which uses a growing-depth Syracuse random variable rather than the one-return offset. It does show that one cannot simply assert high-frequency decay for $\nu_B$; a viable analogue would need to study multi-return compositions or the stationary law $\mu$ and then prove transfer back to integer orbits.
+
+\section{Finite-modulus transfer and 3-adic anti-concentration}
+The stationary affine model above admits a stronger statement than contraction alone. For every fixed conductor $3^r$, sufficiently many independent A11 returns erase the initial state exactly modulo $3^r$. This fact can be transferred to the relative natural-density distribution of deterministic integer starting values.
+
+\begin{proposition}[Finite-level forgetting]\label{prop:finite-level-forgetting}
+For each $r\ge1$, each $N\ge\lceil r/2\rceil$, and every $z\in\mathbb Z_3$, the random affine chain after $N$ independent branches has residue law $\mu_r$ modulo $3^r$, independently of $z$.
+\end{proposition}
+\begin{proof}
+For a fixed branch tuple $\boldsymbol\sigma=(\sigma_1,\ldots,\sigma_N)$, the composite map is $z\mapsto A(\boldsymbol\sigma)z+C(\boldsymbol\sigma)$, and
+\[
+ v_3(A(\boldsymbol\sigma))=\sum_{j=1}^Nv_3(\alpha_{\sigma_j})
+ =\sum_{j=1}^N(L_j+m_j)\ge2N\ge r.
+\]
+Thus the initial-state term vanishes modulo $3^r$. If the initial distribution is $\mu$, stationarity leaves the output law equal to $\mu$; the residue law, being independent of the initial point for every branch tuple, is therefore $\mu_r$ for every deterministic $z$ as well.
+\end{proof}
+
+\begin{theorem}[A11 finite-modulus natural-density transfer]\label{thm:a11-finite-modulus-transfer}
+Fix $r\ge1$ and $N\ge\lceil r/2\rceil$. For every residue $a\pmod{3^r}$,
+\[
+\lim_{X\to\infty}
+\frac{\#\{u\in\A:u\le X,\ F^N(u)\text{ is defined},\ F^N(u)+1\equiv a\pmod{3^r}\}}
+{\#\{u\in\A:u\le X\}}
+=\mu_r(a).
+\]
+The set on which $F^N$ is undefined has relative natural density zero in $\A$.
+\end{theorem}
+\begin{proof}
+A fixed finite tuple of return branches specifies a finite 2-adic valuation cylinder. The exact cylinder count gives its relative natural density as the product of the corresponding branch probabilities. Since the probabilities of all $N$-tuples sum to one, for any $\varepsilon>0$ finitely many tuples have total mass at least $1-\varepsilon$. Their union is a finite union of arithmetic cylinders, so the deterministic branch tuple distribution converges in relative natural density to the product branch law, and the domain of $F^N$ has density one.
+
+For a fixed tuple, composition of the affine identities yields
+\[
+F^N(u)+1=A(\boldsymbol\sigma)(u+1)+C(\boldsymbol\sigma).
+\]
+Since $v_3(A)\ge2N\ge r$, the first term vanishes modulo $3^r$. Hence the output residue depends only on the tuple. The independent random affine chain has exactly the same tuple law, and Proposition~\ref{prop:finite-level-forgetting} identifies its output residue law with $\mu_r$. This proves the equality.
+\end{proof}
+
+We next give a quantitative bound for the largest stationary residue atom. For $k\ge2$ let
+\[
+A_k(z)=1+\frac{3z-2}{2^k}.
+\]
+A direct calculation gives the adjacent-valuation swap identity
+\[
+A_b\circ A_a(z)-A_a\circ A_b(z)=2^{-b}-2^{-a}.
+\]
+When $a,b$ have opposite parity, this difference is a unit in $\mathbb Z_3$. Pair the consecutive valuations in each return block as $(K_1,K_2),(K_3,K_4),\ldots$, retaining pairs of opposite parity. For block $i$, the final $3$-adic valuation of the swap difference from pair $j$ is
+\[
+\lambda_{i,j}=m_i-2j+\sum_{\ell>i}D_\ell,
+\qquad D_\ell=L_\ell+m_\ell.
+\]
+These values are distinct within and between blocks, and lie below the total depth. Thus, on the event that the total depth of $J$ blocks is at most $r-2$, the $2^S$ possible orientations of the $S$ retained pairs give distinct residues modulo $3^r$.
+
+\begin{lemma}[Stationary residue-mass bound]\label{lem:stationary-residue-mass}
+For $r\ge8$, set $R=r-2$ and $J=\lfloor R/6\rfloor$. Then
+\[
+ m_r\le b_r:=\left(\frac{25}{29}\right)^J+4^J\left(\frac34\right)^R.
+\]
+In particular, with
+\[
+ c_1=\frac16\log\frac{29}{25},\qquad
+ c_2=\log\frac43-\frac16\log4,
+\]
+we have
+\[
+ b_r\le\frac{29}{25}e^{-c_1R}+e^{-c_2R}
+ \le\frac{54}{25}e^{-c_1(r-2)}.
+\]
+\end{lemma}
+\begin{proof}
+A valuation $K$ has parity probabilities $\mathbb P(K\text{ even})=2/3$ and $\mathbb P(K\text{ odd})=1/3$, so a fixed pair has opposite parity with probability $4/9$. Conditional on its unordered values, the two orders are equiprobable. If $S_{\rm block}$ counts opposite-parity pairs in one block, then
+\[
+\mathbb E(2^{-S_{\rm block}}\mid m)
+=\left(\frac79\right)^{\lfloor m/2\rfloor}.
+\]
+As $\mathbb P(m=q)=2^{-q}$,
+\[
+\mathbb E2^{-S_{\rm block}}
+=\sum_{q\ge1}2^{-q}\left(\frac79\right)^{\lfloor q/2\rfloor}
+=\frac12+\frac32\sum_{j\ge1}\left(\frac7{36}\right)^j
+=\frac{25}{29}.
+\]
+The value $25/29$ is exact. Also $D=L+m$ with independent geometric laws $\mathbb P(L=q)=\mathbb P(m=q)=2^{-q}$, so $\mathbb E(4/3)^D=4$. For $J$ blocks, Markov's inequality bounds the probability that their total depth exceeds $R$ by $4^J(3/4)^R$. On the complementary event, the swap differences have pairwise distinct valuations below $r$, so the conditional probability of any specified residue is at most $2^{-S}$. Averaging gives $(25/29)^J+4^J(3/4)^R$. The exponential bound follows from $R/6-1\le J\le R/6$ and $c_2>c_1$.
+\end{proof}
+
+\begin{corollary}[A11 natural-density anti-concentration]\label{cor:a11-anti-concentration}
+Let $r\ge8$, $N_r=\lceil r/2\rceil$, and $E_r\subseteq\mathbb Z/3^r\mathbb Z$. The relative natural density of A11 starting values whose $N_r$-return output lies in $E_r$ exists and is $\mu_r(E_r)$. Moreover,
+\[
+\boxed{\delta_r(E_r)\le |E_r|b_r.}
+\]
+Consequently the support of $\mu_r$ contains at least $1/b_r$ residues. If $0<\varepsilon<c_1$ and $|E_r|\le e^{(c_1-\varepsilon)(r-2)}$, then $\delta_r(E_r)\to0$ as $r\to\infty$.
+\end{corollary}
+\begin{proof}
+The transfer theorem identifies the natural density with $\mu_r(E_r)$, and every atom is at most $m_r\le b_r$. Summing the atom bound over $E_r$ proves the inequality; the support and exponential conclusions follow immediately from the bound on $b_r$.
+\end{proof}
+
+\begin{corollary}[Linear Shannon-entropy growth]\label{cor:a11-entropy}
+For $r\ge8$, the Shannon entropy in nats satisfies
+\[
+H(\mu_r)=-\sum_{a\bmod3^r}\mu_r(a)\log\mu_r(a)
+\ge c_1(r-2)-\log\frac{54}{25}.
+\]
+The finite residue distribution of $F^{\lceil r/2\rceil}(u)+1$ in relative natural density has exactly this entropy.
+\end{corollary}
+\begin{proof}
+Since every atom is at most $b_r$, $H(\mu_r)\ge-\log b_r$. Apply the final exponential estimate in Lemma~\ref{lem:stationary-residue-mass}. The transfer theorem gives equality of the finite residue laws.
+\end{proof}
+
+The order of limits is essential: first fix $r$ and let $X\to\infty$, then one may study $r\to\infty$. No estimate uniform in $r$ and $X$ with $r$ growing alongside $\log X$ has been proved. In particular, these results do not imply $F^{N_r}(u)<u$ for any fixed integer $u$, do not exclude a sparse exceptional orbit, and do not solve the Collatz conjecture. Tao's first-passage stabilization is a substantially different transport input \cite{Tao2022}. Closely related 2026 preprints by Luo--Kolpakov--al-Jammas and Shaik study valuation pairing, residue mixing, endpoint transport, and natural-density descent \cite{Luo2026,Shaik2026,ShaikTransport2026,ShaikPoly2026}. We do not claim originality or priority for paired swaps or residue-mixing methods; a full line-by-line comparison remains necessary.
+
+\section{A harmonic-analysis programme and the deterministic gap}
+The Wiener identity above shows that the one-return offset law $\nu_B$ has an atom. Consequently, one cannot expect all of its primitive Fourier coefficients to tend uniformly to zero. This rules out a particularly simple approach; it does not show that multi-return compositions or the stationary law must retain the same obstruction.
+
+Let the branch $\sigma$ be sampled according to the specified $2$-adic Haar branch probabilities $p_\sigma$, and consider the random affine maps
+\[
+ T_\sigma(z)=\alpha_\sigma z+B_\sigma,\qquad z\in\mathbb Z_3.
+\]
+The stationary Fourier recursion, if $\mu$ is the stationary measure, is
+\[
+ \widehat\mu_k(\xi)=\sum_\sigma p_\sigma\,
+ \chi_{k,\xi}(B_\sigma)\widehat\mu_k(\alpha_\sigma\xi),
+ \qquad \chi_{k,\xi}(z)=e^{2\pi i\xi z/3^k},
+\]
+with the frequencies interpreted modulo $3^k$. This is an exact recursion for the independent random affine model, not a proved decay estimate.
+
+A concrete research programme is:
+\begin{enumerate}[label=\textup{(H\arabic*)}]
+\item truncate the branch distribution at finite depth, compute the exact laws of the multi-return offsets modulo $3^r$, and bound the truncation error;
+\item investigate a spectral gap on a suitable zero-mean function space for the composed transfer operator, or prove decay of an averaged Fourier energy;
+\item if quantitative mixing is established for the stationary law or multi-return offsets, prove equidistribution across residue classes at the relevant scales;
+\item separately prove a deterministic transport or orbit-covering statement transferring such information to integer trajectories and preventing an exceptional orbit from avoiding all sufficient descent blocks.
+\end{enumerate}
+
+Two limitations are essential. First, $3$-adic contraction alone does not imply Fourier decay: a contracting affine system may concentrate mass on a small set of residue classes. Second, even strong Fourier decay for the random model would not by itself imply that every deterministic integer orbit samples those classes with the same distribution. The final transport step remains open. Harmonic analysis therefore provides a precise research direction here, not a proof of the Collatz conjecture.
+
+\section{Computation, descent, and what remains open}
+Computations are useful for testing branch identities and searching for Lyapunov functions. Barina's work gives reproducible computational verification over increasingly large finite ranges, including a 2025 improvement of the verified limit to $2^{71}$ \cite{Barina2021,Barina2025}. Such computations can provide a finite base but cannot replace an argument for all larger values. Hercher's cycle bounds and earlier work of Eliahou, Simons, and Simons--de Weger similarly restrict possible nontrivial cycles without ruling them all out \cite{Eliahou1993,Simons2005,SimonsWeger2005,Hercher2023,HercherCorrigendum2026}. The journal page for Hercher's article lists a 2026 corrigendum, so its argument should be read with that correction in view. Difference inequalities and density estimates give additional constraints on how many integers can descend, but they are not pointwise descent statements \cite{KrasikovLagarias2003,Korec1994}. The automated rewriting approach of Yolcu, Aaronson, and Heule is another example where a formal equivalence and proofs of weakenings can be obtained without proving the full conjecture \cite{Yolcu2023}.
+
+The project's computational base, previously labelled Lemma 5, is the claim that every $1\le n<B_0$, with $B_0=2075\cdot2^{60}$, reaches the $1\to4\to2\to1$ cycle. Barina's public verification page reports this same threshold and links the project source code \cite{BarinaProject}. This manuscript has not independently rerun the computation or audited its certificate, so the threshold is used here as an externally reported finite base, not as a newly verified result. If accepted, strong induction would reduce the full conjecture to the following deterministic statement. Write $F^j(u)\downarrow$ to mean that the $j$-fold partial iterate is defined:
+\[
+\tag{A11-D}
+\forall u\in\A,\ u\ge B_0:\quad
+(\exists t\ge0:\ \Syr^t(u)=1)\ \lor\
+(\exists k\ge1:\ (\forall j=0,\ldots,k,\ F^j(u)\downarrow)\land F^k(u)<u).
+\]
+The exact affine composition across a realizable $k$-return branch block $(\sigma_0,\ldots,\sigma_{k-1})$ is
+\[
+ F^k(u_0)+1=A_k(u_0+1)+C_k,
+ \qquad A_k=\prod_{i=0}^{k-1}\alpha_i,
+\]
+\[
+ C_k=\sum_{i=0}^{k-1}B_i\prod_{\ell=i+1}^{k-1}\alpha_\ell>0.
+\]
+This follows by repeated substitution and is an exact identity. If $A_k<1$, then
+\[
+ u_0+1>\frac{C_k}{1-A_k}
+ \quad\Longrightarrow\quad F^k(u_0)<u_0.
+\]
+Thus a realized block with multiplier below $1$ and controlled offset gives deterministic descent for sufficiently large inputs. The missing point is to find such a block uniformly for every sufficiently large A11 integer.
+
+\begin{proposition}[A sufficient uniform block condition]
+Suppose there are constants $k_0\ge1$, $\theta<1$, $C_0<\infty$, and $X_0$ such that every $u\ge X_0$ either reaches the terminating state before $k_0$ returns or has a realizable return block of length $1\le k\le k_0$ with
+\[
+ A_k\le\theta,\qquad C_k\le C_0.
+\]
+Then every $u$ large enough that $(1-\theta)(u+1)>C_0$ either reaches $1$ or has a finite iterate $F^k(u)<u$.
+\end{proposition}
+\begin{proof}
+The block identity gives $F^k(u)+1\le\theta(u+1)+C_0<u+1$, which is the required strict descent.
+\end{proof}
+
+A natural Lyapunov candidate is $V(u)=\log(u+1)+h(\omega(u))$, where $\omega(u)$ records finitely many binary residue classes or branch states and $h$ is bounded. Its exact change is
+\[
+ V(F(u))-V(u)=\log\!\left(\alpha_\sigma+\frac{B_\sigma}{u+1}\right)
+ +h(\omega(F(u)))-h(\omega(u)).
+\]
+One could search for $h$ using linear programming or integer constraints on a finite branch model. Any proof would still need a rigorous treatment of long run lengths and large valuations not covered by the finite model.
+
+\paragraph{Finite-range diagnostics only.}
+An exact integer enumeration of A11 starts gives the following empirical values; terminating paths that reach $1$ before a new A11 return are excluded from the return-branch averages.
+\[
+\begin{array}{r|r|r|r|r|r}
+X&\#\mathrm{A11}&\#\mathrm{return}&\#\mathrm{terminal}&\mathrm{mean}\log\alpha&\mathrm{mean}\log\frac{F(u)+1}{u+1}\\\hline
+10^4&2500&2455&45&-1.042955&-1.034877\\
+10^5&25000&24838&162&-1.089783&-1.087477\\
+10^6&250000&249484&516&-1.126856&-1.126135
+\end{array}
+\]
+The empirical proportion of growing returns is approximately $0.34$ at these cutoffs, while the Haar-model benchmark is $\mathbb E\log\alpha_\sigma=\log(81/256)\approx-1.150728$. These values are reproducible diagnostics, not an asymptotic theorem; they cannot rule out a sparse exceptional orbit or replace a uniform block inequality.
+
+\section{Integer branch coding and exact cycle closure}
+The affine return identity can be cleared of denominators. For a branch
+$\sigma=(L;K_1,\ldots,K_m)$ put
+\[
+ S=\sum_{i=1}^m K_i,\quad Q=L+m,\quad D=L+S,
+\]
+\[
+ H_\sigma=\sum_{i=1}^m(2^{K_i-1}-1)3^{m-i}2^{K_1+\cdots+K_{i-1}},
+ \qquad J_\sigma=2^{L-1}H_\sigma.
+\]
+Then $H_\sigma$ is a positive odd integer and, with
+$y=(u+1)/4$ and $y'=(F(u)+1)/4$,
+\begin{equation}\label{eq:integer-return}
+ \boxed{2^D y'=3^Qy+J_\sigma.}
+\end{equation}
+Equivalently, the branch-domain condition selects one odd residue class for the terminal odd parameter modulo $2^{S+1}$. For $y=2^{L-1}q$ with $q$ odd, the first integrality condition is the explicit congruence \[q\equiv-H_\sigma(3^Q)^{-1}\pmod{2^{S+1}}.\] Every specified finite admissible branch word therefore determines a nonempty $2$-adic cylinder and has infinitely many positive integer realizations. This observation is a warning against excluding an exceptional finite branch word merely because it is atypical in a random model.
+
+For a word of $p$ branches, write $D_i,Q_i,J_i$ for the data of block $i$, and set $D=\sum_iD_i$, $Q=\sum_iQ_i$. Repeated substitution yields
+\[
+ 2^D y_p=3^Qy_0+H_{\boldsymbol\sigma},
+\]
+where
+\[
+ H_{\boldsymbol\sigma}=\sum_{i=0}^{p-1}
+ J_i\,2^{\sum_{j<i}D_j}\,3^{\sum_{j>i}Q_j}>0.
+\]
+A cycle requires $y_p=y_0$, hence
+\begin{equation}\label{eq:word-cycle}
+ \boxed{(2^D-3^Q)y_0=H_{\boldsymbol\sigma}.}
+\end{equation}
+In particular, $2^D>3^Q$ and $2^D-3^Q$ must divide the positive integer offset. For an actual cycle, the quotient must also satisfy the branch congruences at every block. Equation~\eqref{eq:word-cycle} is an exact finite-word obstruction, not a proof that all possible words have been excluded.
+
+\subsection{The $3$-adic exit residue and explicit growing returns}
+For a single branch, the integer return equation and $J_\sigma=2^{L-1}H_\sigma$ imply, for every $1\le v\le Q$,
+\[
+ y'\equiv 2^{-(S+1)}H_\sigma\pmod{3^v},\qquad
+ u'=4y'-1\equiv 2^{1-S}H_\sigma-1\pmod{3^v}.
+\]
+Consequently, the prescribed exit condition $u'\equiv-2^{-w}\pmod{3^v}$ is equivalent to
+\[
+ H_\sigma\equiv 2^{S-1}(1-2^{-w})\pmod{3^v}.
+\]
+For $m=1$ and $K_1=w+1$, one has $S=w+1$ and $H_\sigma=2^w-1$, so this congruence is automatic whenever $v\le Q$.
+
+More explicitly, let $v\ge2$, $w\ge1$, and suppose $3^v>2^{v+w}$. Choose any positive odd integer $q$ satisfying
+\[
+ 3^vq\equiv1-2^w\pmod{2^{w+2}},
+\]
+which is possible because $3^v$ is odd and invertible modulo $2^{w+2}$. Put $u=2^vq-1$. The initial A11 run has length $L=v-1$. At the first A01 state $P$, the next valuation is exactly $K_1=w+1$, since $v_2(3P+1)=w+1$. Thus the complete return is
+\[
+ F(u)=\frac{3^vq-1}{2^w},\qquad
+ F(u)\equiv-2^{-w}\pmod{3^v},\qquad
+ \alpha_\sigma=\frac{3^v}{2^{v+w}}>1.
+\]
+In particular, $F(u)>u$. Each admissible congruence class contains infinitely many positive odd $q$, so this gives infinitely many starting values with an explicitly prescribed $3$-adic exceptional exit and a genuinely increasing complete return. For example, $v=5,w=1,q=5$ gives $u=159$ and $F(159)=607$, with
+\[
+ 64\cdot607=243\cdot159+211,\qquad 607\equiv-2^{-1}\pmod{243}.
+\]
+This is a family of one-return growth events, not a periodic orbit and not an infinite increasing trajectory. Its significance is that a fixed-modulus exit congruence alone cannot eliminate anomalous growth; later returns and their accumulated offsets still have to be controlled.
+
+\section{Cycle-prefix obstruction}
+Let $u_0,\ldots,u_{p-1}$ be an actual nontrivial $F$-cycle, and rotate it so that $u_0$ is its largest A11 state. Put $z_i=u_i+1$. The first $k$ return blocks give
+\[
+ z_k=A_kz_0+C_k,\qquad
+ A_k=\prod_{i=0}^{k-1}\alpha_i,
+\]
+\[
+ C_k=\sum_{i=0}^{k-1}B_i\prod_{j=i+1}^{k-1}\alpha_j>0.
+\]
+Since $z_k\le z_0$ and $C_k\ge B_{k-1}\ge1/2$, every nonempty prefix satisfies
+\begin{equation}\label{eq:prefix-gap}
+ \boxed{1-A_k\ge\frac{1}{2z_0}>0.}
+\end{equation}
+Writing $A_k=3^{Q_k}/2^{D_k}$ gives the integer gap
+\[
+ 2^{D_k}-3^{Q_k}\ge
+ \left\lceil\frac{2^{D_k}}{2z_0}\right\rceil.
+\]
+Thus a cycle must pass a strict contraction test for every prefix from a maximal state, not just for its full period. The same argument applies to any complete-return cycle, without a height restriction.
+
+\section{Minimum-counterexample barrier and the low-height alphabet}
+Assume for this section that a least nonconvergent positive integer $M$ exists. Then $M$ is odd and belongs to $\A$; all odd states on its accelerated orbit are at least $M$. The elementary check through $21$ gives $M\ge23$. Also $M\not\equiv2\pmod3$, since $(2M-1)/3$ would be a smaller odd predecessor with the same forward image.
+
+For an odd Syracuse step $x\mapsto y$ with $K=v_2(3x+1)$, choose the unique $a\in\{1,2\}$ with $2^ay\equiv1\pmod3$. Then
+\[
+ x^-=(2^ay-1)/3\ge M,\qquad K=a+2t,
+\]
+for some $t\ge0$, and
+\[
+ x=4^t x^-+\frac{4^t-1}{3}.
+\]
+Consequently, for every integer $r\ge0$,
+\begin{equation}\label{eq:inverse-barrier}
+ \boxed{x<4^{r+1}M\ \Longrightarrow\ K\le2(r+1).}
+\end{equation}
+In the first band $M\le x<4M$, the only possible valuation is $K=2$.
+
+Suppose a hypothetical nontrivial cycle of the least counterexample has every A11 state and every local odd peak below $4M$. Then $K_i=2$ throughout, $L\le3$ (otherwise the initial A11 segment's peak exceeds $4M$), and $m\le4$ (five consecutive A01 contractions would put the state below $M$). The branch alphabet is therefore
+\[
+ \mathcal S=\{(L,m):L=1,2,3,\ m=1,2,3,4\},
+\]
+with exactly twelve symbols. For these symbols,
+\[
+ \alpha_{L,m}=\frac{3^{L+m}}{2^{L+2m}},\qquad
+ B_m=2\left(1-(3/4)^m\right),
+\]
+and, writing $u_i+1=2^{L_i+1}q_i$ with $q_i$ odd,
+\begin{equation}\label{eq:low-rec}
+ q_{i+1}=\frac{3^{L_i+m_i}q_i+4^{m_i}-3^{m_i}}
+ {2^{2m_i+L_{i+1}}}.
+\end{equation}
+Clearing denominators around the cycle gives
+\[
+ (2^b-3^a)q_0=C,\quad
+ a=\sum_i(L_i+m_i),\quad b=\sum_i(L_i+2m_i),
+\]
+\[
+ C=\sum_{i=0}^{p-1}(4^{m_i}-3^{m_i})
+ 2^{\sum_{j<i}(2m_j+L_{j+1})}
+ 3^{\sum_{j>i}(L_j+m_j)}.
+\]
+The quotient must be a positive odd integer at least $3$.
+
+The exhaustive exact-word calculation originally covered all $12^p$ words for $p\le7$. A newer prefix-pruned calculation for $p=1,\ldots,8$ checks every word that survives the necessary maximal-point prefix condition \eqref{eq:prefix-gap}, and tests the exact integer closure divisibility. The reproduced output is:
+\begin{center}\small
+\begin{tabular}{r|r|r}
+$p$ & prefix-admissible words & exact divisibility solutions\\\hline
+1&5&0\\2&40&0\\3&364&0\\4&3,602&0\\5&36,041&0\\6&374,652&0\\7&3,946,768&0\\8&41,969,865&0
+\end{tabular}
+\end{center}
+The computation enforces only the sign condition $A_k<1$ at every prefix; it does not encode the stronger quantitative lower bound in \eqref{eq:prefix-gap}, because the maximal value $z_0$ is not fixed during the symbolic enumeration. This is a finite exact-arithmetic exclusion for the low-height twelve-symbol subsystem only. It does not exclude longer words, higher bands, or a nonperiodic orbit. The C++ implementation and its output are included in the source archive; it has not been checked by a Lean kernel.
+
+\subsection{A counting bound for the restricted twelve-symbol system}\label{sec:low-counting}
+The twelve-symbol reduction also yields a quantitative upper bound for the number of cycles in this restricted subsystem. This is a counting theorem, not an exclusion theorem. For a symbol $s=(L,m)$, put
+\[
+ \ell(s)=L+2m\le11,\qquad
+ g(s)=\log\alpha_{L,m}=(L+m)\log3-(L+2m)\log2.
+\]
+For a word $\omega=(s_1,\ldots,s_n)$, write $R(\omega)=\sum_i\ell(s_i)$ and $G(\omega)=\sum_i g(s_i)$. A hypothetical cycle started at a maximal A11 state has $G(\omega)<0$ for every nonempty prefix, by the positive-offset prefix identity above.
+
+Take $d=9/16$ and $t=11/8$, and define
+\[
+ w_{L,m}=2^{-d(L+2m)}e^{-t g(L,m)}
+ =\left(\frac{2^{13(L+2m)}}{3^{22(L+m)}}\right)^{1/16}.
+\]
+The following integer table gives strict millionth upper bounds $w_{L,m}<n_{L,m}/10^6$:
+\[
+\begin{array}{c|rrrr}
+ L\backslash m&1&2&3&4\\\hline
+ 1&264045&179809&122446&83383\\
+ 2&102382&69720&47478&32331\\
+ 3&39698&27034&18410&12537
+\end{array}
+\]
+Each entry is certified by the integer inequality
+\[
+ (n_{L,m}-1)^{16}3^{22(L+m)}
+ <10^{96}2^{13(L+2m)}
+ <n_{L,m}^{16}3^{22(L+m)},
+\]
+and the sum of all twelve numerators is $999273$. Thus
+\[
+ Z:=\sum_{L=1}^{3}\sum_{m=1}^{4}w_{L,m}<0.999273<1.
+\]
+Set $\pi_{L,m}=w_{L,m}/Z$. For every maximal-point admissible prefix $\omega$,
+\[
+ \pi(\omega)=Z^{-n}2^{-dR(\omega)}e^{-tG(\omega)}
+ >2^{-dR(\omega)},
+\]
+since $Z<1$ and $G(\omega)<0$.
+
+Fix $X\ge3$ and let $T=\lceil\log_2(X+1)\rceil$. On each cycle code, stop at the first prefix whose accumulated length $R(\omega)$ reaches $T$. Since every symbol length is at most $11$, each stopping word has $T\le R(\omega)\le T+10$. The stopping words form a prefix-free family, so Kraft's inequality for the probability distribution $\pi$ gives $\sum_\omega\pi(\omega)\le1$. Consequently
+\[
+ \#\{\omega\}\,2^{-d(T+10)}<1,
+ \qquad
+ \#\{\omega\}\le 2^{d(T+10)}
+ \le 2^{99/16}(X+1)^{9/16}.
+\]
+The inverse branch for $(L,m)$ is
+\[
+ \phi_{L,m}(z')=
+ \frac{2^{L+2m}z'-2^{L+1}(4^m-3^m)}{3^{L+m}}.
+\]
+For $z',z''\in4\mathbb Z_2$, its difference is divisible by $2^{L+2m+2}$ in $\mathbb Z_2$. Hence a stopping word of length $R(\omega)\ge T$ places its maximal starting value in a single residue class modulo $2^{R(\omega)+2}>X+1$, so at most one such maximum $u\le X$ can correspond to that word. A deterministic maximum belongs to at most one cycle. We obtain
+\begin{equation}\label{eq:cycle-count-9-16}
+ \boxed{\#\mathcal C_{12}(X)\le 2^{99/16}(X+1)^{9/16},}
+\end{equation}
+where $\mathcal C_{12}(X)$ denotes cycles in the restricted twelve-symbol subsystem whose maximal A11 starting value is at most $X$. This permits sparse cycles and does not control higher-height symbols or nonperiodic orbits.
+
+\section{The height-band theorem: telescoping the positive offsets}
+This is the strongest current conditional cycle-exclusion result in the dossier. The height parameter must be defined carefully. Let $H_{\rm cyc}$ be the maximum over \emph{all odd Syracuse states} in a hypothetical cycle, including A01 local peaks, not merely the maximum A11 state. Write
+\[
+ 4^R M\le H_{\rm cyc}<4^{R+1}M,\qquad A=4^{R+1}.
+\]
+For the $i$th complete return, start from the last A11 state of its initial run, written $u_i=4q_i-1$ with $q_i$ odd. Let the A01 bridge contain $m_i$ states, valuations with sum $S_i$, and positive odd integer offset $H_i$ satisfying $0<H_i<2^{S_i}$. Let $y_i'$ denote one quarter of the next A11 starting value plus one, and put $b_i=v_2(y_i')=L_{i+1}-1$. The exact odd-endpoint recurrence is
+\begin{equation}\label{eq:q-eps}
+ 2^{S_i+b_i+1}q_{i+1}
+ =3^{m_i+b_i+1}q_i+3^{b_i}H_i,
+\end{equation}
+so
+\[
+ q_{i+1}=\lambda_iq_i+\epsilon_i,
+\quad \lambda_i=\frac{3^{m_i+b_i+1}}{2^{S_i+b_i+1}},
+\quad \epsilon_i=\frac{3^{b_i}H_i}{2^{S_i+b_i+1}}.
+\]
+In particular,
+\[
+ 0<\epsilon_i<\frac{3^{b_i}}{2^{b_i+1}},\qquad 3^{b_i}\mid q_{i+1}.
+\]
+Let $p$ be the number of complete return blocks, $q_p=q_0$, and $\Lambda=\prod_i\lambda_i=3^Q/2^D<1$. Composing \eqref{eq:q-eps} gives
+\[
+ q_0=\Lambda q_0+\sum_{i=0}^{p-1}\epsilon_i
+      \prod_{j=i+1}^{p-1}\lambda_j.
+\]
+Since $\epsilon_j>0$, one has $\lambda_jq_j<q_{j+1}$. Hence each suffix product telescopes:
+\[
+ \prod_{j=i+1}^{p-1}\lambda_j<\frac{q_p}{q_{i+1}}=\frac{q_0}{q_{i+1}}.
+\]
+After division by $q_0$,
+\begin{equation}\label{eq:telescoped-gap}
+ \boxed{0<1-\Lambda<\sum_{i=0}^{p-1}\frac{\epsilon_i}{q_{i+1}}.}
+\end{equation}
+This is the key improvement: it cancels the full height-ratio factor that appeared in earlier coarse estimates.
+
+Because $u_{i+1}=4q_{i+1}-1\ge M$, we have $q_{i+1}>M/4>2^{69}$ using the published finite-verification baseline $M\ge2075\cdot2^{60}>2^{71}$ reported by Barina, and hence the weaker bound $M>2^{71}$ used in the exact constants below \cite{Barina2025,BarinaProject}. Also $3^{b_i}\mid q_{i+1}$. Therefore
+\[
+ \frac{\epsilon_i}{q_{i+1}}
+ <\min\left(\frac{3^{b_i}}{2^{b_i+70}},\frac1{2^{b_i+1}}\right).
+\]
+For $b\le43$ the first term is increasing and is maximized at $b=43$; for $b\ge44$ the second is at most $2^{-45}$, which is strictly smaller than $3^{43}/2^{113}$ because $3^{43}>2^{68}$. Thus, uniformly for every $b\ge0$,
+\begin{equation}\label{eq:gamma}
+ \boxed{\frac{\epsilon_i}{q_{i+1}}<\gamma:=\frac{3^{43}}{2^{113}}.}
+\end{equation}
+Combining \eqref{eq:telescoped-gap} and \eqref{eq:gamma} gives the height-independent estimate
+\begin{equation}\label{eq:uniform-cycle-gap}
+ \boxed{0<1-\Lambda<p\,\frac{3^{43}}{2^{113}}.}
+\end{equation}
+This estimate does not assume a fixed value of $a_*=\min_i v_3(q_i)$ and does not assume a fixed parity for the final bridge valuation.
+
+\subsection{The exact logarithmic gap certificate}
+An atanh-series calculation with rational remainder bounds verifies
+\[
+ \frac{125573666586150569315490533898}{2^{96}}
+ <\log_2 3<
+ \frac{125573666586150569315490533899}{2^{96}}.
+\]
+A separate exact 128-bit scan for every integer $1\le Q\le150,000,000$ verifies
+\[
+ \{Q\log_2 3\}<1-2^{-27}.
+\]
+If $\Lambda=3^Q/2^D<1$, then $D$ is an integer strictly larger than $Q\log_2 3$, and the fractional-part bound implies
+\[
+ 1-\Lambda>1-2^{-2^{-27}}>2^{-28}.
+\]
+On the other hand, $p\le117851$ implies
+\[
+ p\gamma<2^{-28},\qquad
+ 117851=\left\lfloor\frac{2^{85}-1}{3^{43}}\right\rfloor.
+\]
+This contradicts \eqref{eq:uniform-cycle-gap}. Consequently:
+\begin{theorem}[Uniform period-length obstruction]\label{thm:uniform-period}
+Under the least-counterexample hypothesis and the external finite-verification baseline $M>2^{71}$, no complete-return cycle can simultaneously satisfy
+\[
+ p\le117851,\qquad Q=\sum_i(m_i+b_i+1)\le150,000,000.
+\]
+\end{theorem}
+This is a conditional finite-length cycle exclusion. It does not exclude $Q>150,000,000$, nor does it exclude unbounded nonperiodic orbits.
+
+\subsection{Height caps and the role of $R=12$}
+The height band supplies bounds on the branch exponents. Since every local odd peak is at most $H_{\rm cyc}<AM$, the initial A11 run length satisfies
+\[
+ L_i\le L_R:=\max\{L\ge1:(3/2)^L<A\}.
+\]
+The A01 bridge contraction, together with $M>2^{71}$ and the exact finite-$M$ correction, gives
+\[
+ m_i\le m_R:=\max\{m\ge1:A(3/4)^m>1\}.
+\]
+Also $b_i=L_{i+1}-1\le L_R-1$. Hence
+\[
+ Q_i=m_i+b_i+1\le m_R+L_R,
+ \qquad Q\le p(L_R+m_R).
+\]
+If $L_R\le44$, the sharper term bound from $b_i\le L_R-1$ gives
+\[
+ p_{\rm gap}(R)=\left\lfloor\frac{2^{L_R+41}-1}{3^{L_R-1}}\right\rfloor.
+\]
+If $L_R\ge44$, use the uniform bound $p_{\rm gap}=117851$. Independently,
+\[
+ p_Q(R)=\left\lfloor\frac{150,000,000}{L_R+m_R}\right\rfloor,
+ \qquad p_{\max}(R)=\min(p_{\rm gap}(R),p_Q(R)).
+\]
+The exact Fraction/integer program in the package verifies every row $R=0,\ldots,154$. Selected rows are:
+\begin{center}\small
+\begin{tabular}{r|r|r|r|r}
+$R$&$L_R$&$m_R$&$Q_i$ upper bound&$p_{\max}(R)$\\\hline
+0&3&4&7&21,428,571\\
+1&6&9&15&10,000,000\\
+2&10&14&24&6,250,000\\
+3&13&19&32&4,687,500\\
+4&17&24&41&3,658,536\\
+5&20&28&48&3,125,000\\
+6&23&33&56&2,678,571\\
+7&27&38&65&2,307,692\\
+8&30&43&73&2,054,794\\
+9&34&48&82&1,829,268\\
+10&37&53&90&1,666,666\\
+11&41&57&98&397,749\\
+12&44&62&106&117,851\\
+153&526&742&1,268&117,851\\
+154&529&746&1,275&117,647
+\end{tabular}
+\end{center}
+In particular, all height bands $R=0,\ldots,153$ exclude cycles with $p\le117851$; band $R=154$ excludes cycles with $p\le117647$. The threshold $R=12$ is where $L_R=44$ and the uniform one-term bound takes over. It is important not to misstate this as an unconditional theorem that every hypothetical cycle must have $R\ge12$: the actual conclusion is the row-wise cycle-length exclusion just stated. For $R\ge155$, the displayed formula still gives a computable cap, but the supplied exhaustive table has only been checked through $R=154$.
+
+
+
+\section{The A31 exclusion: the high 3-adic endpoint stratum is empty}
+\label{sec:A31}
+
+We now state the A31 result in the notation used in the root-graph and Eliahou-candidate calculations. This notation must not be confused with the one-step 2-adic branch exponent $a(n)=v_2(3n+1)$.
+
+For a hypothetical nontrivial cycle of the complete A11 return system, write its odd endpoint parameters as $q_i$ in the normalization
+\[
+ u_i+1=2^{L_i+1}q_i,\qquad q_i\in 2\mathbb Z+1.
+\]
+Define the cycle invariant
+\[
+ \boxed{a_*:=\min_i v_3(q_i).}
+\]
+Thus $a_*\ge31$ means that every endpoint parameter $q_i$ is divisible by $3^{31}$. It is a statement about the minimum 3-adic valuation across the cycle, not about the individual A01 exponents $v_2(3n+1)$.
+
+The preceding Eliahou-candidate reduction supplies two structural estimates, recorded there as equations (12) and (17). We restate exactly the forms used here:
+\begin{align}
+ a_*\ge31&\quad\Longrightarrow\quad L_{\min}\ge23,
+ \label{eq:A31-Lmin}\\
+ u_{\min}+1&<\frac{3D_0}{136\varepsilon_0}.
+ \label{eq:A31-upper}
+\end{align}
+Here $u_{\min}$ is the endpoint state selected in that reduction, $q_{\min}$ is its odd parameter, and
+\[
+ u_{\min}+1=2^{L_{\min}+1}q_{\min}.
+\]
+The constants are determined by the first remaining Eliahou candidate
+\[
+ (b,c)=(689,2422),\qquad
+ D_0=217,976,794,617,\qquad
+ Q_0=137,528,045,312,
+\]
+with
+\begin{equation}
+ \varepsilon_0:=1-\frac{3^{Q_0}}{2^{D_0}}.
+ \label{eq:A31-epsilon}
+\end{equation}
+
+\begin{lemma}[Rigorous lower bound for the Eliahou gap]
+\label{lem:A31-gap}
+One has
+\[
+ \boxed{\varepsilon_0>8.98\times10^{-13}.}
+\]
+\end{lemma}
+\begin{proof}
+For $0<x<1$, put
+\[
+ P_{48}(x):=2\sum_{k=0}^{47}\frac{x^{2k+1}}{2k+1},
+ \qquad
+ R_{48}(x):=\frac{2x^{97}}{97(1-x^2)}.
+\]
+The positive-term expansion of $2\operatorname{artanh}x$ gives
+\[
+ P_{48}(x)<2\operatorname{artanh}x<P_{48}(x)+R_{48}(x).
+\]
+Since $\ln3=2\operatorname{artanh}(1/2)$ and
+$\ln2=2\operatorname{artanh}(1/3)$, exact rational comparison yields
+\[
+ \frac{P_{48}(1/2)}{P_{48}(1/3)+R_{48}(1/3)}
+ <\lambda:=\log_2 3<
+ \frac{P_{48}(1/2)+R_{48}(1/2)}{P_{48}(1/3)}.
+\]
+Cross-multiplication gives the certified enclosure
+\[
+ \frac{N}{2^{96}}<\lambda<\frac{N+1}{2^{96}},
+ \qquad N=125573666586150569315490533898.
+\]
+The companion script reproduces this enclosure using exact rational arithmetic. Consequently
+\[
+ \delta_0:=D_0-Q_0\lambda
+ >D_0-\frac{Q_0(N+1)}{2^{96}}
+ =\frac{102717984376109824}{79228162514264337593543950336}>0.
+\]
+Since $3^{Q_0}/2^{D_0}=2^{-\delta_0}$, we have
+\[
+ \varepsilon_0=1-e^{-(\log 2)\delta_0}.
+\]
+Use the elementary inequalities $\log2>693/1000$ and $1-e^{-x}>x/(1+x)$ for $x>0$. They give the fully rational lower bound
+\[
+ \varepsilon_0>
+ \frac{(693/1000)\,\delta_L}{1+(693/1000)\,\delta_L}
+ >\frac{898}{10^{15}}=8.98\times10^{-13},
+ \qquad
+ \delta_L:=\frac{102717984376109824}{2^{96}}.
+\]
+The same lower series bound gives $\log 2>P_{48}(1/3)>693/1000$. The exact rational comparisons are checked by the companion script \texttt{verify\_A31.py}.
+\end{proof}
+
+\begin{theorem}[A31: exclusion of the high 3-adic endpoint stratum]
+\label{thm:A31}
+There is no nontrivial positive-integer Collatz cycle whose complete A11-return endpoint parameters satisfy
+\[
+ \boxed{a_*:=\min_i v_3(q_i)\ge31.}
+\]
+Equivalently, every hypothetical nontrivial cycle in this coding must satisfy $a_*\le30$.
+\end{theorem}
+\begin{proof}
+Suppose $a_*\ge31$. Then $3^{31}\mid q_{\min}$, so $q_{\min}\ge3^{31}$. By \eqref{eq:A31-Lmin}, $L_{\min}\ge23$. Hence
+\begin{equation}
+ u_{\min}+1=2^{L_{\min}+1}q_{\min}
+ \ge2^{24}3^{31}
+ =10,362,839,986,909,376,151,552.
+ \label{eq:A31-lower}
+\end{equation}
+On the other hand, \eqref{eq:A31-upper} and Lemma~\ref{lem:A31-gap} imply
+\begin{equation}
+\begin{aligned}
+ u_{\min}+1
+ &<\frac{3D_0}{136\varepsilon_0}
+ <\frac{3\cdot217,976,794,617}
+ {136\cdot8.98\times10^{-13}}\\
+ &<5.355\times10^{21}.
+\end{aligned}
+ \label{eq:A31-upper-numeric}
+\end{equation}
+But
+\[
+ 10,362,839,986,909,376,151,552
+ >5,355,000,000,000,000,000,000,
+\]
+contradicting the lower bound in \eqref{eq:A31-lower} and the upper bound in \eqref{eq:A31-upper-numeric}. Thus no nontrivial cycle has $a_*\ge31$.
+\end{proof}
+
+\begin{remark}[Scope of A31]
+The theorem proves that the high stratum $a_*\ge31$ is empty. It does \emph{not} say that every A01 branch exponent $v_2(3n+1)$ in a hypothetical cycle is at most $30$. The symbols are different: $a_*$ is a minimum of 3-adic valuations $v_3(q_i)$ over endpoint parameters, whereas $v_2(3n+1)$ is the local 2-adic exponent on an individual Syracuse step. In particular, the implication $a_*\le30\Rightarrow v_2(3n+1)\le30$ is invalid. Any argument that bounds each A01 contraction length by $29$ from A31 is therefore invalid and is not used here.
+\end{remark}
+
+\begin{remark}[What A31 does and does not settle]
+A31 eliminates one entire valuation stratum by a deterministic numerical contradiction. It does not eliminate cycles with $a_*\le30$, and it does not exclude arbitrary multi-block cycles in the remaining strata. The independent results of Eliahou, Simons--de Weger, Hercher (read together with the 2026 corrigendum), and Barina continue to provide lower bounds on possible cycle parameters, but they do not by themselves close the remaining A11 return problem.
+\end{remark}
+
+\section{A separate A01 valuation cap and a conditional lower bound for the number of local minima}
+\label{sec:local-A01-cap}
+
+The A31 theorem above concerns the minimum \emph{3-adic} valuation of the endpoint parameters $q_i$. It does not imply a bound on every local \emph{2-adic} A01 exponent. The following cycle-size estimate therefore uses a separate local input.
+
+Let $T$ be the shortcut map
+\[
+T(n)=\begin{cases}(3n+1)/2,&n\text{ odd},\\ n/2,&n\text{ even}.\end{cases}
+\]
+For a hypothetical nontrivial cycle, let $K$ and $L$ be the numbers of odd and even entries, respectively, counted with multiplicity over one period, and let $M$ be the number of local minima in the standard sense of the $m$-cycle literature.
+
+\begin{lemma}[Odd/even count inequality]\label{lem:odd-even-count}
+Every nontrivial cycle of $T$ satisfies
+\[
+\boxed{L>K\log_2(3/2).}
+\]
+\end{lemma}
+\begin{proof}
+Multiplying $T(n)/n$ over one complete cycle gives
+\[
+1=2^{-(K+L)}\prod_{n\text{ odd on the cycle}}\left(3+\frac1n\right).
+\]
+Every odd member is a positive integer, so each factor in the product is strictly greater than $3$. Hence $2^{K+L}>3^K$, which is equivalent to the asserted inequality.
+\end{proof}
+
+\begin{hypothesis}[Separate local A01 cap $\mathrm{A01Cap}_{30}$]\label{hyp:A01Cap30}
+For every A01 odd state $n_i$ that is the final odd member of a maximal odd block in a hypothetical nontrivial cycle,
+\[
+\boxed{v_2(3n_i+1)\le30.}
+\]
+This is a local 2-adic statement. It is not a consequence of Theorem~\ref{thm:A31}, whose invariant is $a_*=\min_i v_3(q_i)$.
+\end{hypothesis}
+
+\begin{lemma}[A01 cap controls the even entries]\label{lem:A01-even-cap}
+Under Hypothesis~\ref{hyp:A01Cap30},
+\[
+L\le29M.
+\]
+\end{lemma}
+\begin{proof}
+Each local-minimum block ends with exactly one A01 odd state $n_i$. Put $a_i=v_2(3n_i+1)$. Under the shortcut map, the odd step from $n_i$ is followed by exactly $a_i-1$ even entries before the next odd entry. Thus the block contributes $\ell_i=a_i-1\le29$ even entries. The $M$ blocks partition all even entries of the cycle, so $L=\sum_{i=1}^M\ell_i\le29M$.
+\end{proof}
+
+\begin{theorem}[Conditional local-minimum lower bound]\label{thm:conditional-M-bound}
+Assume Hypothesis~\ref{hyp:A01Cap30}. Using Hercher's Corollary~29 together with the published verification of all starting values below $2^{71}$, every hypothetical nontrivial cycle satisfies
+\[
+\boxed{M\ge2,773,529,095.}
+\]
+In particular, $M>2,773,517,242$.
+\end{theorem}
+\begin{proof}
+Hercher's Corollary~29 gives
+\[
+K\ge137,500,000,000
+\]
+provided convergence is verified through $3\cdot2^{69}$. Barina's published verification covers all starting values below $2^{71}$, and $3\cdot2^{69}<2^{71}$, so this input applies \cite{Hercher2023,HercherCorrigendum2026,Barina2025,BarinaProject}.
+
+We use the exact rational logarithmic bound
+\[
+\log_2(3/2)>\frac{46797}{80000}=0.5849625.
+\]
+It is certified by the integer inequality
+\[
+3^{80000}>2^{126797},
+\]
+since $126797=80000+46797$. By Lemma~\ref{lem:odd-even-count},
+\[
+80000L>46797K\ge46797\cdot137,500,000,000
+=80,432,343,750\cdot80,000.
+\]
+As $L$ is an integer,
+\[
+L\ge80,432,343,751.
+\]
+Lemma~\ref{lem:A01-even-cap} gives $L\le29M$, and therefore
+\[
+M\ge\left\lceil\frac{80,432,343,751}{29}\right\rceil
+=2,773,529,095.
+\]
+This is stronger than $M>2,773,517,242$.
+\end{proof}
+
+\begin{remark}[Logical separation of the two cutoffs]
+Theorem~\ref{thm:A31} excludes cycles with $\min_i v_3(q_i)\ge31$. Theorem~\ref{thm:conditional-M-bound} instead assumes a bound on every terminal A01 exponent $v_2(3n_i+1)$. Neither statement is substituted for the other. Thus the numerical lower bound for $M$ is conditional on the separate local cap and is not claimed as a consequence of the high 3-adic A31 theorem alone.
+\end{remark}
+
+\section{A previously studied valuation stratum: the case $a_*=6$}
+An earlier special analysis considered the minimum 3-adic valuation $a_*=6$ of the odd endpoints in the $R=1$ band. The valuation recurrence forces $L=6$, the next endpoint valuation parameter $b=5$, and a terminal bridge valuation $K_m=3$; the remaining $K_j$ lie in $\{2,3,4\}$ and $m\le9$. Writing $q_i=3^6s_i$ gives
+\[
+ 2^{S_i+6}s_{i+1}=3^{m_i+6}s_i+H_i/3,
+\quad s_{i+1}=\lambda_i s_i+\epsilon_i,
+\quad0<\epsilon_i<1/192.
+\]
+The endpoint identity is $u_i=4q_i-1=2916s_i-1$, so $s_i>M/2916$. Hence
+\[
+ 0<1-\Lambda<243p/M<p/2^{63}.
+\]
+Together with the same $Q\le150,000,000$ logarithmic-gap certificate, this excludes the special $R=1,a_*=6$ stratum for $p\le10,000,000$. The general telescoping theorem above is stronger in scope and should be treated as the main result; the $a_*=6$ computation is retained as an independent historical cross-check.
+
+\section{What a nonperiodic counterexample would have to do}
+For a deterministic map on positive integers, a nonterminating orbit that is bounded must repeat a value and is therefore eventually periodic. If no value repeats, then for every finite $B$ only finitely many terms can lie in $[1,B]$, so the orbit tends to infinity. Thus the nontermination problem splits into eventual cycles and unbounded nonperiodic orbits.
+
+A nonperiodic orbit cannot have infinitely many non-growing complete returns: each branch with $\alpha<1$ has $F(u)\le u$, and equality would repeat a state; hence it would strictly decrease. It must therefore contain infinitely many branches with $\alpha>1$. Since $K_i\ge2$,
+\[
+ 3^{L+m}>2^{L+S}\ge2^{L+2m}
+ \quad\Longrightarrow\quad
+ (\log_2 3-1)L>(2-\log_2 3)m,
+\]
+so every growing branch satisfies
+\[
+ L>0.709511\ldots\,m.
+\]
+For the odd terminal section $L=1$, the only possible growing branch is $(1;2)$. In its integer coordinate it is
+\[
+ q'=\frac{9q+1}{8},\qquad q\equiv7\pmod8,
+\]
+and $q'+1=9(q+1)/8$. Therefore each consecutive application lowers $v_2(q+1)$ by exactly $3$; a fixed starting integer can undergo at most $\lfloor v_2(q+1)/3\rfloor$ consecutive such steps. This does not rule out alternating this branch with other branches.
+
+There is also a near-zero drift condition for a least counterexample. If $z_n=u_n+1$ and $z_{n+1}=\alpha_nz_n+B_n$, then $z_n\ge M+1$ and $1/2\le B_n<2$ imply
+\[
+ 0<\log_2\left(1+\frac{B_n}{\alpha_nz_n}\right)
+ <\delta_M:=\log_2\left(1+\frac2{M-1}\right).
+\]
+Because every return stays at or above $M$, for every $N\ge1$,
+\begin{equation}\label{eq:nearzero-drift}
+ \boxed{\frac1N\sum_{n=0}^{N-1}\log_2\alpha_n\ge-\delta_M.}
+\end{equation}
+Under $M\ge2075\cdot2^{60}>2^{71}$, $\delta_M<2^{-69}$. This is a deterministic necessary condition for a minimum-counterexample orbit. It is not a contradiction with the Haar mean $\log(81/256)$: a fixed exceptional orbit need not be Haar-typical.
+
+\section{The 2-adic, Shannon--Kelly, and long-transient calculations}
+Under normalized odd $2$-adic Haar measure, the complete-return labels satisfy
+\[
+ \mathbb P(L=\ell)=2^{-\ell},\quad \mathbb P(m=r)=2^{-r},\quad
+ \mathbb P(K_i=k\mid K_i\ge2)=2^{1-k}.
+\]
+Thus $\mathbb E L=\mathbb E m=2$, $\mathbb E K_i=3$, and
+\[
+ \mathbb E\log\alpha=\log(81/256)<0,\qquad \mathbb E\alpha=1.
+\]
+The Haar growth probability has the exact series
+\[
+ p_\uparrow=\frac12\sum_{q=2}^{\infty}
+ \frac{\lfloor q\log_2(3/2)\rfloor}{2^q}
+ =0.33870573870573876\ldots<0.339.
+\]
+A fractional-moment calculation finds a parameter near $t=0.473329$ with $\mathbb E(\alpha^t)\approx0.7950805<1$. These are facts about the specified independent Haar branch model only. Shannon entropy, Kelly growth rates, and exponential moment bounds do not establish independent labels on a fixed integer orbit.
+
+There are arbitrarily long finite increasing transients. For
+\[
+ u_k=2^{3k+2}-5,
+\]
+the first $k$ returns follow the special branch and satisfy
+\[
+ F^j(u_k)+5=2^{3(k-j)+2}9^j,\qquad0\le j\le k.
+\]
+They are strictly increasing for $j=1,\ldots,k$. Thus no universal fixed number of returns forces descent for every starting value. This is a family of finite transients, not an infinite increasing orbit.
+
+\section{The 3-adic root graph, operators, and the Riesz target}
+Use the coordinate $u=4y-1$. Inside A11, the map $y=2n\mapsto3n$ gives a finite chain attached to the canonical root
+\[
+ \rho(y)=\frac{2^{v_3(y)}y}{3^{v_3(y)}},
+ \qquad \mathcal R_0=\{r\ge1:3\nmid r\}.
+\]
+If $a=v_2(r)$, the odd terminal coordinate is $q_r=3^ar/2^a$, with $v_3(q_r)=a$. The next root is obtained by following the complete A01 bridge and applying $\rho$ to its next A11 coordinate. This root map is conjugate to the odd-endpoint recurrence, but is a deterministic directed graph on a countable set.
+
+The operator-theoretic route is historically connected with the Berg--Meinardus functional equations and Gerhard Opfer's 2011 analytic approach. The latter preprint contains an explicit author note dated 17 June 2011: its covering argument on page 11 was incomplete, and the assertion that the Collatz conjecture had been proved was withdrawn. We use the operator language only as a re-encoding and do not import the withdrawn conclusion; the underlying coverage issue remains a warning that a graph correspondence must prove coverage and injectivity, not merely describe walks \cite{BergMeinardus1994,Opfer2011Withdrawn}.
+
+The coefficient-extraction operator used in the A11/Opfer decomposition is
+\[
+ (\mathcal C_3A)(z)=\sum_{n\ge1}a_{3n}z^n,
+ \qquad
+ V_{11}[A](z)=\frac{A(z)+A(-z)}2-(\mathcal C_3A)(z^2).
+\]
+It must not be replaced by a naive roots-of-unity filter: the latter does not extract the subsequence $a_{3n}$ in the required index convention. The second operator follows the A01 bridge to the root map. The operator framework is a re-encoding of the same global termination problem, not an independent proof.
+
+Let $\eta_r=1$ if the root orbit starting at $r$ never terminates and $0$ otherwise. Then $\eta_r=\eta_{\mathcal R(r)}$ on nonterminating roots. Define the positive first Riesz average
+\[
+ \mathcal R_\eta(X)=\sum_{r\le X}\eta_r\left(\frac Xr-1\right).
+\]
+If even one nonterminating root $r_0$ exists, then $\mathcal R_\eta(X)\ge X/r_0-1$. Hence a bound $\mathcal R_\eta(X)=o(X)$ would imply that no nonterminating root exists. Its Mellin transform, for $\Re(s)>1$, is
+\[
+ \int_1^\infty\mathcal R_\eta(x)x^{-s-1}\,dx
+ =\frac1{s(s-1)}\sum_r\frac{\eta_r}{r^s}.
+\]
+The missing ingredient is a one-sided sublinear bound for this positive average. In particular, the desired inequality
+\[
+ P^*w_X\le\theta w_X+\mathrm{boundary}_X,\quad\theta<1,
+\]
+for the inverse-branch transfer operator is only a research target; all inverse branches and boundary terms must be controlled. Similarity to a positive Riesz method in analytic number theory does not supply that inequality.
+
+A finite invariant probability measure for a deterministic map on a countable discrete state space is supported on periodic points: Poincare recurrence applied to each singleton implies that any point of positive mass is recurrent, and recurrence of a singleton under a deterministic map entails a return to that point. However, partial cycle exclusions do not establish the absence of all periodic points, and an escaping orbit has non-tight empirical measures. Thus the invariant-measure observation does not yet close the argument.
+
+\section{Tao's density information and its precise limitation}
+Tao's 2022 theorem gives strong logarithmic-density information about first passage below slowly growing thresholds and, in its periodic-point estimates, bounds the logarithmic mass of starting values lying on cycles in specified ranges. Under a least-counterexample assumption, it implies that nonconvergent starting values have small harmonic density, with an upper bound of the form
+\[
+ \sum_{\substack{n\le X,\ n\text{ odd}\ n\text{ nonconvergent}}}\frac1n
+ \ll \frac{\log X}{(\log M)^{c_T}}
+\]
+for some $c_T>0$ inherited from Tao's theorem. The endpoint/root coordinate change can be handled by splitting according to $a=v_2(r)$ and bounding the large-$a$ tail geometrically; the resulting root harmonic sum has the form
+\[
+ \sum_{r\le X}\frac{\eta_r}{r}
+ \ll\frac{\log X+\log\log M}{(\log M)^{\delta_T}},
+ \qquad \delta_T=c_T\frac{\log2}{\log3}>0.
+\]
+Consequently the Riesz sum is bounded by $X$ times the right-hand logarithmic factor. This is not $o(X)$ as $X\to\infty$ for fixed hypothetical $M$, and is fully compatible with a single exceptional root. Tao's theorem is therefore a powerful density constraint, not a pointwise exclusion of a sparse orbit.
+
+Tao's periodic-point sparsity also gives a conditional upper bound on a cycle's length. If $H_{\rm cyc}$ is the largest odd value on the cycle, then a covering by multiplicative windows yields
+\[
+ p\ll H_{\rm cyc}M^{-\kappa}\log M
+\]
+for a constant $\kappa>0$ inherited from the periodic-point estimate. This is a length upper bound, not an exclusion by itself; it should be combined with the exact lower/upper arithmetic constraints rather than presented as a proof that no cycle exists.
+
+\section{Proof-status ledger and remaining global gap}
+The present results fall into distinct logical classes:
+\begin{enumerate}
+\item \emph{Unconditional deterministic identities:} A11/A01 equivalence; exact run length, endpoint and local-peak formulae; endpoint tail counts; complete-return affine identity; $1/2\le B_\sigma<2$; integer clearing of denominators; multi-return composition and $C_N<4((3/2)^\Lambda-1)$; one-return direction criterion; cycle prefix inequality.
+\item \emph{Conditional deterministic results:} least-counterexample inverse-preimage barrier; low-height twelve-symbol reduction; height-band exponent caps; the telescoping-offset period obstruction; and Tao translations under a minimum-counterexample assumption. Each retains its stated hypotheses.
+\item \emph{Unconditional cycle-stratum result:} Theorem~\ref{thm:A31} excludes the high endpoint-valuation stratum $a_*\ge31$ using the Eliahou candidate and the exact rational logarithm certificate.
+\item \emph{Finite exact computations:} low-height word tests through $p=8$; the $Q\le150,000,000$ fractional-log gap scan; height bands $R=0,\ldots,154$; the earlier $a_*=6$ and one-block checks. The code is reproducible, but not Lean-kernel checked.
+\item \emph{Random-model statements:} Haar branch laws, $\log(81/256)$ drift, $p_\uparrow$, fractional moments, Shannon/Kelly calculations, the $3$-adic affine stationary model and fixed-modulus transfer.
+\item \emph{Open targets:} exclude arbitrary long cycles in the remaining stratum $a_*\le30$; prove an $o(X)$ Riesz bound or an equivalent inverse-tree estimate; control a nonperiodic orbit tending to infinity; and transfer random-model or density information to every fixed integer orbit.
+\end{enumerate}
+The A31 theorem excludes the high 3-adic endpoint stratum. The separate local-minimum count theorem is conditional on A01Cap30; neither result eliminates all remaining cycle strata. The final pointwise statement remains
+\[
+ \forall u\in\A,\quad F\text{-orbit terminates or }\exists k\ge1:\ F^k(u)<u.
+\]
+It is not proved here. In particular, the height-band theorem excludes a very large but finite range of cycle lengths, not all lengths; and Tao's density estimates do not exclude a single sparse counterexample. The Collatz conjecture remains open.
+
+
+\section{Scope and research value}
+The elementary suffix identity and the A11--A01 reduction should not be presented as a solution of the Collatz problem, nor as deep results by themselves: they follow from congruences and the strict decrease on A01. Their value here is organizational and quantitative. They lead to exact finite-window formulae for the initial run endpoint, including a multiplicity-correct endpoint distribution, and to a fully specified induced affine branch map. The logarithmically periodic tail is a concrete asymptotic statement about that endpoint statistic, not about the maximum of a full orbit.
+
+The probabilistic calculations likewise have a limited but meaningful role. They give two different drift diagnostics for two different maps and sampling models, identify a large atom in the single-return offset law, and isolate a precise transport question that would be needed to connect a random model to deterministic logarithmically sampled integers. The atom proves that one particular naive Fourier-decay route cannot work for the one-return offset distribution; it does not rule out estimates for multi-return processes or other observables. We have not established priority or novelty against the full Collatz literature. Before claiming a novel theorem or submitting the paper, the endpoint-tail statement, the induced-map formulation, and the transport conjecture should be compared with prior work. The supplementary source archive includes scripts for the finite-range diagnostics and finite identity checks; these are reproducibility aids, not a proof for all integers.
+
+Accordingly, the defensible research contribution at this stage is a carefully stated collection of exact local identities, finite counts, a candidate induced model, and a diagnosis of the deterministic-to-probabilistic gap. The central global descent step remains unproved.
+
+\section{Conclusion}
+The paper records several distinct layers of evidence. The one-step surrogate map $G$ yields the formal uniform-sampling drift $\log_2(27/32)$, but its image need not be A11 and it is not an iteratable A11 return map. The genuine run-return map $F$ has an exact affine branch formula, a valid offset bound $0<B_\sigma<2$, and Haar branch expectation $\mathbb E\log\alpha_\sigma=\log(81/256)<0$. Its associated random affine system is contractive on $\mathbb Z_3$, but the one-return offset distribution has an atom preventing the simplest Fourier-decay strategy. The run endpoint has an exact power-law tail with a logarithmically periodic factor. These are deterministic local identities, finite-range counts, or statements about specified random models; none proves pointwise descent along every integer orbit. The A31 theorem separately excludes all nontrivial cycles with $a_*\ge31$; it does not constrain every individual A01 valuation. Under the independent A01Cap30 input, any hypothetical cycle has at least $2,773,529,095$ local minima, but this is a size lower bound, not nonexistence. The remaining cycle strata and the possibility of an unbounded nonperiodic A11 return orbit remain unresolved. The unresolved task is a first-passage transport theorem or a uniform deterministic block/Lyapunov inequality. Until such a result is proved, the Collatz conjecture remains open.
+
+\section*{Author and AI-use statement}
+Author: Steven Selectist Albert. AI-assistance model: GPT-6. GPT-6 was used for research discussion, drafting and language organization, suggestions for formula checking, and assistance with finite computational checks. The model is not an independent author, verifier, or peer reviewer. The author and reviewers should independently check all mathematical claims, derivations, references, and computational statements. This manuscript does not claim to prove the Collatz conjecture.
+
+\begin{thebibliography}{99}
+\bibitem{Lagarias1985} J. C. Lagarias, The $3x+1$ problem and its generalizations, \emph{Amer. Math. Monthly} 92 (1985), no. 1, 3--23.
+\bibitem{Lagarias2010} J. C. Lagarias (ed.), \emph{The Ultimate Challenge: The $3x+1$ Problem}, American Mathematical Society, Providence, RI, 2010.
+\bibitem{Terras1976} R. Terras, A stopping time problem on the positive integers, \emph{Acta Arith.} 30 (1976), 241--252.
+\bibitem{Everett1977} C. J. Everett, Iteration of the number-theoretic function $f(2n)=n$, $f(2n+1)=3n+2$, \emph{Adv. Math.} 25 (1977), 42--45.
+\bibitem{Crandall1978} R. E. Crandall, On the ``3x+1'' problem, \emph{Math. Comp.} 32 (1978), no. 144, 1281--1292.
+\bibitem{LagariasWeiss1992} J. C. Lagarias and A. Weiss, The $3x+1$ problem: two stochastic models, \emph{Ann. Appl. Probab.} 2 (1992), no. 1, 229--261.
+\bibitem{Korec1994} I. Korec, A density estimate for the $3x+1$ problem, \emph{Math. Slovaca} 44 (1994), no. 1, 85--89.
+\bibitem{Eliahou1993} S. Eliahou, The $3x+1$ problem: new lower bounds on nontrivial cycle lengths, \emph{Discrete Math.} 118 (1993), 45--56.
+\bibitem{KrasikovLagarias2003} I. Krasikov and J. C. Lagarias, Bounds for the $3x+1$ problem using difference inequalities, \emph{Acta Arith.} 109 (2003), 237--258.
+\bibitem{Simons2005} J. L. Simons, On the nonexistence of 2-cycles for the $3n+1$ problem, \emph{Math. Comp.} 74 (2005), 1565--1572.
+\bibitem{SimonsWeger2005} J. L. Simons and B. M. M. de Weger, Theoretical and computational bounds for $m$-cycles of the $3n+1$ problem, \emph{Acta Arith.} 117 (2005), 51--70.
+\bibitem{Barina2021} D. Barina, Convergence verification of the Collatz problem, \emph{J. Supercomput.} 77 (2021), 2681--2688.
+\bibitem{Barina2025} D. Barina, Improved verification limit for the convergence of the Collatz conjecture, \emph{J. Supercomput.} 81 (2025), article 810, DOI: \href{https://doi.org/10.1007/s11227-025-07337-0}{10.1007/s11227-025-07337-0}.
+\bibitem{Hercher2023} C. Hercher, There are no Collatz $m$-cycles with $m\le91$, \emph{J. Integer Sequences} 26 (2023), Article 23.3.5. See the corrigendum below.
+\bibitem{HercherCorrigendum2026} C. Hercher, Corrigendum to ``There are no Collatz $m$-cycles with $m\le91$'', \emph{J. Integer Sequences}, posted June 14, 2026. \href{https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/corrigendum.pdf}{corrigendum PDF}.
+\bibitem{BernsteinLagarias1996} D. J. Bernstein and J. C. Lagarias, The $3x+1$ conjugacy map, \emph{Canad. J. Math.} 48 (1996), no. 6, 1154--1169.
+\bibitem{Yolcu2023} E. Yolcu, S. Aaronson, and M. J. H. Heule, An automated approach to the Collatz conjecture, \emph{J. Automated Reasoning} 67 (2023), article 15.
+\bibitem{BergMeinardus1994} L. Berg and G. Meinardus, Functional equations connected with the Collatz problem, \emph{Results in Mathematics} 25 (1994), 1--12.
+\bibitem{Opfer2011Withdrawn} G. Opfer, \emph{An analytic approach to the Collatz $3n+1$ problem}, Hamburger Beitr\"age zur Angewandten Mathematik, Preprint 2011-09 (May 2011); author note dated 17 June 2011 withdraws the claimed proof because a covering argument was incomplete. \url{https://preprint.math.uni-hamburg.de/public/papers/hbam/hbam2011-09.pdf}.
+\bibitem{Campbell2025} S. R. Campbell, \emph{Mersenne Block Dynamics: A Framework for the Collatz Conjecture}, preprint, 18 December 2025, DOI: \href{https://doi.org/10.5281/zenodo.17971540}{10.5281/zenodo.17971540}.
+\bibitem{Williams2026} J. Williams, \emph{A Coordinate System for Collatz Dynamics}, arXiv:2607.01718, 2 July 2026, \url{https://arxiv.org/abs/2607.01718}.
+\bibitem{Tao2022} T. Tao, Almost all orbits of the Collatz map attain almost bounded values, \emph{Forum Math. Pi} 10 (2022), e12. \href{https://doi.org/10.1017/fmp.2022.8}{doi:10.1017/fmp.2022.8}; arXiv:1909.03562.
+\bibitem{BarinaProject} D. Barina, \emph{Convergence verification of the Collatz problem}, project page, accessed 23 November 2026. \url{https://pcbarina.fit.vut.cz/}.
+\bibitem{Luo2026} Y. D. Luo, A. Kolpakov, and H. al-Jammas, \emph{Ternary Residue Mixing and Natural Density Descent for the Collatz Map}, SSRN preprint 7434138, posted 15 September 2026. \url{https://doi.org/10.2139/ssrn.7434138}.
+\bibitem{Shaik2026} I. A. Shaik, \emph{Positive Density of Collatz Convergence at Every Rate above $3/\log(4/3)$}, SSRN preprint 7497758, posted 23 September 2026. \url{https://doi.org/10.2139/ssrn.7497758}.
+\bibitem{ShaikTransport2026} I. A. Shaik, \emph{Quantitative Endpoint Transport for the Collatz Map with a Natural-Density Descent Application}, SSRN preprint 7341398, revised 7 September 2026. \url{https://doi.org/10.2139/ssrn.7341398}.
+\bibitem{ShaikPoly2026} I. A. Shaik, \emph{Polylogarithmic Descent for Almost All Collatz Orbits in Natural Density}, SSRN preprint 7290240, version 4.0.2, revised 4 October 2026. \url{https://doi.org/10.2139/ssrn.7290240}.
+\end{thebibliography}
+\end{document}

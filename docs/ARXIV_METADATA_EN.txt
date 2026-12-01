@@ -1,0 +1,8 @@
+Title: A11-Induced Collatz Dynamics: Exact Return Arithmetic, the A31 Stratum Exclusion, and a Conditional Local-Minimum Bound
+Author: Steven Selectist Albert
+Primary arXiv category candidate: math.NT
+MSC 2020: 11B83; 37P99
+Compiler: pdfLaTeX
+A31: Excludes nontrivial cycles with a_* = min_i v_3(q_i) >= 31, using the stated Eliahou/root-graph inputs.
+Conditional cycle-size result: M >= 2,773,529,095 under the separate A01Cap30 hypothesis that each terminal A01 odd state has v_2(3n_i+1) <= 30. This is not inferred from high-3-adic A31.
+Scope: A11/A01 reduction, exact return arithmetic, a high 3-adic endpoint-stratum exclusion, a conditional local-minimum count, and remaining open cycle/descent problems.

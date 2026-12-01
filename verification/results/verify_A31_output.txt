@@ -1,0 +1,8 @@
+A31 exact arithmetic checks passed
+96-bit log_2(3) enclosure: verified by 48-term rational atanh bounds
+log(2) > 693/1000: verified by the same rational series
+delta_lower ~ 1.2964832341986519e-12
+epsilon_lower > 8.984628812988585e-13
+3 D0/(136 * 8.98e-13) < 5355000000000000000000
+2^24 * 3^31 = 10362839986909376151552
+Final lower bound exceeds final upper bound.

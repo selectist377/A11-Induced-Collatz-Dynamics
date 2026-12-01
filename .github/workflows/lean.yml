@@ -1,0 +1,81 @@
+name: Lean build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lean4/**'
+      - '.github/workflows/lean.yml'
+  pull_request:
+    paths:
+      - 'lean4/**'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: lake build (Lean 4.19.0 / Mathlib v4.19.0)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o "$RUNNER_TEMP/elan-init.sh"
+          bash "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Show toolchain
+        run: |
+          echo "lean-toolchain: $(cat lean4/lean-toolchain)"
+          elan --version
+
+      - name: Cache Lake artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            lean4/.lake/packages
+            lean4/.lake/build
+          key: lake-${{ runner.os }}-${{ hashFiles('lean4/lean-toolchain', 'lean4/lakefile.lean') }}
+          restore-keys: |
+            lake-${{ runner.os }}-
+
+      - name: Fetch Mathlib
+        working-directory: lean4
+        run: lake update
+
+      - name: Download Mathlib cache
+        working-directory: lean4
+        run: lake exe cache get
+
+      - name: Build
+        working-directory: lean4
+        run: lake build
+
+  verification:
+    name: exact-arithmetic Python checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: verify_A31.py
+        working-directory: verification
+        run: python3 verify_A31.py
+
+      - name: verify_cycle_size.py
+        working-directory: verification
+        run: python3 verify_cycle_size.py

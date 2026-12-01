@@ -1,0 +1,20 @@
+# Lean / Lake
+lean4/.lake/
+*.olean
+*.ilean
+*.trace
+
+# LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db

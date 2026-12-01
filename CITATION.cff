@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "A11-Induced Collatz Dynamics: Exact Return Arithmetic, the A31 Stratum Exclusion, and Conditional Cycle-Size Constraints"
+type: software
+authors:
+  - family-names: "Albert"
+    given-names: "Steven Selectist"
+date-released: 2026-12-01
+version: 1.0.0
+license: CC-BY-4.0
+keywords:
+  - Collatz conjecture
+  - Syracuse map
+  - A11 return dynamics
+  - 2-adic dynamics
+  - 3-adic valuation
+  - cycle constraints
+  - Lean 4
+  - Mathlib
+abstract: >-
+  Exact return arithmetic for the A11-induced first-return map of the accelerated
+  Syracuse map, the exclusion of the high 3-adic endpoint stratum (A31, conditional
+  on two stated upstream Eliahou/root-graph estimates), a conditional lower bound on
+  the number of local minima, and a compilable Lean 4 / Mathlib formalization of the
+  arithmetic layers. This work does not prove the Collatz conjecture.
