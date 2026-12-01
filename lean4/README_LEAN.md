@@ -22,11 +22,15 @@ lake build           # 编译 A11.lean
 CI 也在 GitHub Actions 上做同样的构建（`.github/workflows/lean.yml`），
 因此"整体编译通过"是可复查的，而不是手工声明。
 
+**已验证**：提交 `1557ebf` 在
+[run 46581659134](https://github.com/selectist377/A11-Induced-Collatz-Dynamics/actions/runs/46581659134)
+上构建成功；失败→修复记录见 [`../docs/BUILD_VERIFICATION.md`](../docs/BUILD_VERIFICATION.md)。
+
 ## 编译状态 / Build status
 
 | 项目 | 状态 |
 |---|---|
-| `lake build`（Lean 4.19.0 + Mathlib v4.19.0） | 通过，见 GitHub Actions 徽章 |
+| `lake build`（Lean 4.19.0 + Mathlib v4.19.0） | ✅ 通过（[run 46581659134](https://github.com/selectist377/A11-Induced-Collatz-Dynamics/actions/runs/46581659134)） |
 | `sorry` / `admit` / 自造 `axiom` | 无 |
 | 计算捷径 | 一处：`native_decide`（`2^126797 < 3^80000` 的整数幂证书） |
 

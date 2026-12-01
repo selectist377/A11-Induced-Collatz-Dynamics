@@ -56,6 +56,11 @@ lake build           # compile A11.lean
 Toolchain: Lean `4.19.0`, Mathlib `v4.19.0`. The CI workflow runs exactly this build on every push,
 so "it compiles" is externally checkable.
 
+> **Verified build:** commit `1557ebf` builds successfully in
+> [run 46581659134](https://github.com/selectist377/A11-Induced-Collatz-Dynamics/actions/runs/46581659134)
+> (both the Lean build and the exact-arithmetic job). The failure-to-fix record is in
+> [`docs/BUILD_VERIFICATION.md`](docs/BUILD_VERIFICATION.md).
+
 Formalized (no `sorry`, no `admit`, no custom `axiom`):
 
 - A31 numerical certificates: the 96-bit gap identity, `2^24·3^31` versus the `5.355×10^21` cap,

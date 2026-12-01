@@ -26,6 +26,7 @@
 | [`lean4/README_LEAN.md`](lean4/README_LEAN.md) | 形式化范围、已证/未证清单、编译方式 |
 | [`verification/`](verification/) | 精确整数/有理数复核脚本及运行结果 |
 | [`docs/PROOF_STATUS_MATRIX_BILINGUAL.md`](docs/PROOF_STATUS_MATRIX_BILINGUAL.md) | 证明状态总表（中英双语） |
+| [`docs/BUILD_VERIFICATION.md`](docs/BUILD_VERIFICATION.md) | Lean 编译通过的 CI 证据与失败→修复记录 |
 | [`docs/A31_and_cycle_size_bilingual.md`](docs/A31_and_cycle_size_bilingual.md) | A31 证明链与周期规模条件定理的完整书面记录 |
 | [`docs/Research_Directions_EN.md`](docs/Research_Directions_EN.md)、[`docs/研究方向说明_中文.md`](docs/研究方向说明_中文.md) | 研究方向说明 |
 | [`docs/Research_Status_EN.md`](docs/Research_Status_EN.md)、[`docs/阶段性成果摘要_中文.md`](docs/阶段性成果摘要_中文.md) | 阶段性成果摘要 |
@@ -89,6 +90,10 @@ L ≥ 80,432,343,751,        M ≥ 2,773,529,095 > 2,773,517,242.
 
 `lean4/` 是一个可直接 `lake build` 的工程：Lean `4.19.0` + Mathlib `v4.19.0`，
 单模块 [`A11.lean`](lean4/A11.lean)，CI 每次推送都会实际编译（见顶部徽章）。
+
+> **实际编译通过**：提交 `1557ebf` 在 [run 46581659134](https://github.com/selectist377/A11-Induced-Collatz-Dynamics/actions/runs/46581659134)
+> 上 `lake build` 成功（Lean 4.19.0 + Mathlib v4.19.0），同次运行的 Python 精确复核 job 也通过。
+> 失败→修复的完整记录见 [`docs/BUILD_VERIFICATION.md`](docs/BUILD_VERIFICATION.md)。
 
 ```bash
 cd lean4
