@@ -88,9 +88,8 @@ theorem a31_endpoint_lower
     2^24 * 3^31 ≤ 2^(L+1) * q := by
   have hq : 3^31 ≤ q :=
     Nat.le_of_dvd hq_pos hq_div
-  have hpow : 2^24 ≤ 2^(L+1) := by
-    gcongr
-    omega
+  have hpow : 2^24 ≤ 2^(L+1) :=
+    Nat.pow_le_pow_right (by norm_num : (0:ℕ) < 2) (by omega : 24 ≤ L + 1)
   exact Nat.mul_le_mul hpow hq
 
 /-- If `eps` exceeds the certified lower bound,
@@ -196,8 +195,8 @@ theorem cycle_exponent_ratio
     (h_cycle_product : 2^(K+L) > 3^K) :
     46797 * K < 80000 * L := by
   have h1 :
-      (3^K)^80000 < (2^(K+L))^80000 := by
-    gcongr
+      (3^K)^80000 < (2^(K+L))^80000 :=
+    Nat.pow_lt_pow_left h_cycle_product (by norm_num : (80000:ℕ) ≠ 0)
 
   have h2 :
       (2^126797)^K < (3^80000)^K := by
@@ -233,8 +232,8 @@ theorem cycle_exponent_ratio
         80000*(K+L) ≤ 126797*K := by
       omega
     have hp :
-        2^(80000*(K+L)) ≤ 2^(126797*K) := by
-      gcongr
+        2^(80000*(K+L)) ≤ 2^(126797*K) :=
+      Nat.pow_le_pow_right (by norm_num : (0:ℕ) < 2) hle
     omega
 
   omega
