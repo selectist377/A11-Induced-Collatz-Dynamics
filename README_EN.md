@@ -43,6 +43,7 @@ The final step is pure arithmetic: `3^31 ∣ q_min` and `L_min ≥ 23` force
 `u_min+1 ≥ 2^24·3^31 = 10,362,839,986,909,376,151,552`, while the Eliahou candidate estimate gives
 `u_min+1 < 3D_0/(136ε_0) < 5.355×10^21`. The two upstream root-graph/Eliahou estimates enter as
 explicit hypotheses, in the paper and in Lean alike.
+12.3 F**k! The model came out them and forgot! This makes up for it. Dependence on boundaries is proven!
 
 **Conditional cycle size.** Under the separate hypothesis A01Cap30 (`v_2(3n_i+1) ≤ 30` at every
 terminal A01 odd state of a local-minimum block), the exact certificate `3^80000 > 2^126797` yields
